@@ -1,0 +1,107 @@
+:root{--plum:#43264d;--rose:#ff7fa8;--deep:#c13f6c;--butter:#ffe59a;--mint:#8be0cf;--lilac:#b18cf0;--cream:#fffaf3}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;background:#ffd9d2;color:var(--plum);font-family:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+:focus-visible{outline:5px solid var(--lilac);outline-offset:3px}
+#game{position:fixed;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#world{width:100%;height:100%;display:block;overflow:visible;touch-action:none}
+#world [role=button]{cursor:pointer;-webkit-tap-highlight-color:transparent}
+#world [role=button]:focus{outline:none}
+#world [role=button]:focus-visible{outline:5px solid var(--lilac);outline-offset:4px;border-radius:12px}
+
+/* 화면 버튼 */
+#hud{position:absolute;inset:0;pointer-events:none}
+#hud>*{pointer-events:auto;position:absolute;top:calc(12px + env(safe-area-inset-top))}
+.round{width:68px;height:68px;border-radius:50%;background:var(--cream);padding:8px;box-shadow:0 5px 0 rgba(67,38,77,.16);transition:transform .15s}
+.round:active{transform:translateY(4px)}
+#btnHome{left:calc(12px + env(safe-area-inset-left))}
+#btnRest{right:calc(12px + env(safe-area-inset-right))}
+#btnParent{right:calc(12px + env(safe-area-inset-right));min-height:44px;padding:8px 18px;border-radius:22px;background:rgba(255,250,243,.88);font-size:15px}
+#btnStart,#btnBack{position:absolute;left:50%;bottom:max(5vh,20px);translate:-50% 0;width:112px;height:112px;border-radius:50%;background:var(--rose);box-shadow:0 8px 0 var(--deep),0 0 0 9px rgba(255,255,255,.65);animation:invite 1.7s ease-in-out infinite}
+#btnBack{width:88px;height:88px}
+@keyframes invite{50%{transform:scale(1.09)}}
+#caption,#parentNote{position:absolute;left:50%;translate:-50% 0;margin:0;width:max-content;max-width:min(680px,calc(100vw - 24px));text-align:center;text-wrap:balance;word-break:keep-all;pointer-events:none}
+#caption{bottom:calc(12px + env(safe-area-inset-bottom));padding:9px 20px;border-radius:22px;background:rgba(255,250,243,.94);font:400 clamp(16px,2.3vmin,21px)/1.4 Jua,"Gowun Dodum",sans-serif;opacity:0;transition:opacity .25s}
+#caption.show{opacity:1}
+#caption[data-who=cloud]{background:#6d5aa8;color:#fff}
+#parentNote{top:calc(88px + env(safe-area-inset-top));padding:12px 20px;border-radius:16px;background:var(--cream);font-size:16px;line-height:1.6}
+
+/* 등장인물 움직임 */
+.d1{fill:#ff7fb0}.d2{fill:#ffd3e6}.d3{fill:#ffa9cb}
+.wear-lilac .d1{fill:#a97cf0}.wear-lilac .d2{fill:#e6d9ff}.wear-lilac .d3{fill:#c9aefa}
+.is-body,.pal-body,.cl-body,.dress{transform-box:fill-box}
+.is-body,.pal-body{transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-4px) scaleY(1.012)}}
+.wing{transform-origin:-14px -120px;animation:flap 1.5s ease-in-out infinite}
+@keyframes flap{50%{transform:scaleX(.72) rotate(3deg)}}
+.tail{transform-origin:-66px -270px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(5deg)}}
+.arm-l{transform-origin:-37px -146px}.arm-r{transform-origin:37px -146px;animation:wave 2.6s ease-in-out infinite}
+@keyframes wave{50%{transform:rotate(-9deg)}}
+.eye{transform-origin:0 -223px;animation:blink 4.2s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.e-shut,.m-worry,.brow-worry,.ov{display:none}
+.mood-worry .m-worry,.mood-worry .brow-worry{display:inline}.mood-worry .m-happy,.mood-worry .brow-ok{display:none}
+.mood-joy .e-shut{display:inline}.mood-joy .e-open{display:none}
+.has-paint .paint,.has-mud .mud,.has-tag .tag,.has-wet .wet{display:inline}
+.m-happy,.m-worry{transform-origin:0 -187px}
+.iseo.talk .m-happy,.iseo.talk .m-worry{animation:talk .26s ease-in-out infinite alternate}
+@keyframes talk{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
+.tagw{transform-origin:24px -164px;animation:tickle .35s ease-in-out infinite alternate}
+@keyframes tickle{to{transform:rotate(16deg)}}
+.dance .is-body,.dance .pal-body{animation:dance .8s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-5deg)}25%{transform:translateY(-16px)}50%{transform:rotate(5deg)}75%{transform:translateY(-16px)}}
+.dance .arm-l{animation:armup .8s ease-in-out infinite}
+@keyframes armup{0%,100%{transform:rotate(70deg)}50%{transform:rotate(105deg)}}
+.cl-body{transform-origin:50% 50%;animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+.cl-smile{display:none}.calm .cl-smile{display:inline}.calm .cl-mouth,.calm .cl-brow{display:none}
+.shiver .cl-body{animation:shiver .16s linear infinite alternate}
+@keyframes shiver{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+.cloud.talk .cl-mouth{animation:cltalk .22s ease-in-out infinite alternate}.cl-mouth{transform-origin:0 17px}
+@keyframes cltalk{to{transform:scale(1.7,.6)}}
+.twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 4s ease-in-out infinite}
+@keyframes twinkle{50%{transform:scale(.3);opacity:.3}}
+.hand{animation:poke 1s ease-in-out infinite;pointer-events:none}
+@keyframes poke{50%{transform:translate(8px,18px)}}
+.pulse{transform-box:fill-box;transform-origin:center;animation:invite 1.5s ease-in-out infinite}
+.bloom{transform-box:fill-box;transform-origin:50% 100%;animation:bloom .9s cubic-bezier(.2,1.5,.5,1) both}
+@keyframes bloom{from{transform:scale(0)}}
+.wob{transform-box:fill-box;transform-origin:center;animation:wob .5s ease-in-out}
+@keyframes wob{30%{transform:scale(1.14,.84)}65%{transform:scale(.92,1.09)}}
+.win{fill:#b7a2d6}.win.on{fill:#ffd34f;stroke:#fff;stroke-width:2.5}
+.bfly path{fill:#fff;stroke:#8b6aa8;stroke-width:5;stroke-linejoin:round;transition:fill .3s}
+.nohit{pointer-events:none}
+
+/* 숨 쉬기 */
+#rest{position:fixed;inset:0;background:radial-gradient(circle,#fff3dc,#a8dfbf);display:grid;place-items:center}
+#restFlower{width:min(80vmin,560px);height:min(80vmin,560px);margin-bottom:12vh}
+
+/* 부모님 공간 */
+#parent{position:fixed;inset:0;overflow:auto;background:var(--cream);line-height:1.75;font-size:17px;word-break:keep-all}
+#parent .wrap{max-width:760px;margin:0 auto;padding:24px 20px 80px}
+#parent h1,#parent h2,#parent h3{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400;line-height:1.35;text-wrap:balance}
+#parent h1{font-size:32px;margin:12px 0}
+#parent h2{font-size:25px;margin:52px 0 10px;color:var(--deep)}
+#parent h3{font-size:19px;margin:24px 0 4px}
+#parent .bar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#parent .btn{min-height:46px;padding:8px 20px;border-radius:23px;background:#f1e6fb}
+#parent .btn.main{background:var(--deep);color:#fff}
+#parent .note{padding:16px 20px;background:#fff0c9;border-radius:14px}
+#parent .say{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#parent .say>div{padding:14px 18px;border-radius:14px;background:#e3f6ee}
+#parent .say>div+div{background:#fdE6ec}
+#parent .say p{margin:4px 0}
+#parent details{border-top:1px solid #e6d8ea;padding:6px 0}
+#parent summary{cursor:pointer;padding:10px 0;font-family:Jua,sans-serif;font-size:19px}
+#parent table{width:100%;border-collapse:collapse;font-size:15.5px}
+#parent th,#parent td{text-align:left;padding:9px 6px;border-bottom:1px solid #e6d8ea;font-variant-numeric:tabular-nums}
+#parent .scroll{overflow-x:auto}
+#parent label{display:flex;align-items:center;gap:12px;min-height:46px}
+#parent input[type=checkbox]{width:24px;height:24px;accent-color:var(--deep)}
+#parent .row{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.gate{min-height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px}
+@media(max-width:560px){#parent .say{grid-template-columns:1fr}.round{width:60px;height:60px}#btnStart{width:96px;height:96px}}
+@media(max-height:480px){#btnStart{width:84px;height:84px}#parentNote{top:10px;max-width:calc(100vw - 190px);font-size:14px;padding:8px 14px}}
+@media(prefers-reduced-motion:reduce){.wing,.tail,.arm-r,.twinkle,.is-body,.pal-body,.cl-body,.tagw,.shiver .cl-body{animation:none}}
