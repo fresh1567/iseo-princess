@@ -1,4 +1,4 @@
-/* 효과음과 음악은 모두 그 자리에서 합성하고, 말소리는 기기의 한국어 음성을 씁니다. */
+/* 효과음과 음악은 모두 그 자리에서 합성하고, 말소리는 미리 녹음한 파일(voice/)을 틉니다. 파일이 없을 때만 기기 음성을 씁니다. */
 const Sound = (() => {
   let ac, out, musicBus, noiseBuf, timer, step = 0, nextT = 0, musicOn = true;
 
@@ -14,6 +14,7 @@ const Sound = (() => {
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     nextT = ac.currentTime + .1;
+    Voice.preload();
     timer = setInterval(tick, 150);
   }
   function note(f, t = 0, dur = .5, vol = .14, type = 'sine', to, bus) {
@@ -68,7 +69,7 @@ const Sound = (() => {
     }
   }
   return {
-    init, play: n => fx[n] && fx[n](),
+    init, get ac() { return ac; }, get out() { return out; }, play: n => fx[n] && fx[n](),
     tap: i => bell([523, 587, 659, 784, 880, 1047, 1175, 1319][i % 8], 0, .11),
     music(v) { musicOn = v; },
     duck(v) { if (ac) musicBus.gain.setTargetAtTime(v ? .22 : .5, ac.currentTime, .15); },
@@ -89,6 +90,14 @@ const Voice = (() => {
   if (syn) { load(); syn.addEventListener && syn.addEventListener('voiceschanged', load); }
 
   const cast = { iseo: { pitch: 1.15, rate: 1 }, cloud: { pitch: .9, rate: .95 } };
+  /* 녹음 파일: 한 번 받은 것은 다시 받지 않음 */
+  const map = window.VOICE_MAP || {}, clips = {};
+  function clip(id) {
+    return clips[id] ||= fetch(`voice/${id}.mp3`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })
+      .then(b => new Promise((ok, no) => Sound.ac.decodeAudioData(b, ok, no))).catch(() => { delete clips[id]; return null; });
+  }
+  async function preload() { for (const id of Object.values(map)) await clip(id); }
+
   function stop() { if (syn) syn.cancel(); if (cur) cur(); }
 
   /* 말이 끝나면 끝나는 약속. 음성이 없거나 멈춰도 자막 시간만큼 지나면 반드시 진행됨 */
@@ -100,13 +109,27 @@ const Voice = (() => {
     el.forEach(e => e.classList.add('talk'));
     Sound.duck(true);
     return new Promise(res => {
-      let t, ended = false;
+      let t, src, ended = false;
       const fin = () => {
-        if (ended) return; ended = true; clearTimeout(t); if (cur === fin) cur = null;
+        if (ended) return; ended = true; clearTimeout(t); if (src) { src.onended = null; try { src.stop(); } catch { /* 이미 끝남 */ } } if (cur === fin) cur = null;
         el.forEach(e => e.classList.remove('talk')); cap.classList.remove('show'); Sound.duck(false); res();
       };
       cur = fin;
       const readMs = 900 + text.length * 120;
+      const id = map[who + '|' + text];
+      if (on && id && Sound.ac) {
+        t = setTimeout(fin, readMs + 6000);
+        clip(id).then(buf => {
+          if (ended) return;
+          clearTimeout(t);
+          if (!buf) return speak();
+          src = Sound.ac.createBufferSource(); src.buffer = buf; src.connect(Sound.out); src.onended = fin; src.start();
+          t = setTimeout(fin, buf.duration * 1000 + 1500);
+        });
+        return;
+      }
+      speak();
+      function speak() {
       if (!on || !syn || (any && !voice)) { t = setTimeout(fin, readMs); return; }
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'ko-KR'; if (voice) u.voice = voice;
@@ -116,7 +139,8 @@ const Voice = (() => {
       t = setTimeout(fin, 3500 + text.length * 260);
       Voice._keep = u; // 일부 브라우저가 재생 중에 지워 버리는 문제 방지
       syn.speak(u);
+      }
     });
   }
-  return { say, stop, set(v) { on = v; if (!v) stop(); }, status: () => { load(); return voice ? voice.name : null; } };
+  return { say, stop, preload, set(v) { on = v; if (!v) stop(); }, status: () => { load(); return voice ? voice.name : null; } };
 })();

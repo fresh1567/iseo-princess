@@ -65,8 +65,8 @@ const Parent = (() => {
     const msg = el.querySelector('[data-m]');
     el.querySelectorAll('[data-s]').forEach(c => c.onchange = () => { d[c.dataset.s] = c.checked; Store.save(); Voice.set(d.voice); Sound.music(d.music); });
     el.querySelector('[data-t]').onclick = () => {
-      const v = Voice.status(); Voice.say('안녕! 나는 요정 공주 이서야.');
-      msg.textContent = !d.voice ? '말소리가 꺼져 있습니다. 위에서 켜 주세요.' : v ? `지금 쓰는 목소리: ${v}` : '이 기기에서 한국어 목소리를 찾지 못했습니다. 기기 설정의 음성 합성(TTS)에서 한국어를 추가하거나 다른 브라우저로 열어 주세요. 그동안은 화면 아래 자막을 읽어 주세요.';
+      Sound.init(); Voice.say('안녕! 나는 요정 공주 이서야.');
+      msg.textContent = d.voice ? '소리가 안 들리면 기기의 무음 모드를 끄고 음량을 올려 주세요. 목소리는 AI로 만들었습니다.' : '말소리가 꺼져 있습니다. 위에서 켜 주세요.';
     };
     let armed = false;
     el.querySelector('[data-r]').onclick = e => {
