@@ -5,11 +5,18 @@ const isOpen = m => Store.d.openAll || m.id === 'hello' || (!!Store.d.done.hello
 async function title() {
   $('bg').innerHTML = Art.bg('garden');
   iseo = new Actor(Art.iseo(), 400, 600, 1.35); iseo.cls('dance').mood('joy');
-  new Actor(Art.pal('bunny'), 165, 640, 1.25).cls('dance');
-  new Actor(Art.cloud(), 730, 130, .6).cls('calm');
+  const bun = new Actor(Art.pal('bunny'), 165, 640, 1.25), cl = new Actor(Art.cloud(), 730, 130, .6);
+  bun.cls('dance'); cl.cls('calm');
+  let k = 0;
+  for (const [who, label] of [[iseo, '이서 공주'], [bun, '토끼 솜이'], [cl, '콩닥구름']]) onTap(who.el, label, e => {
+    Sound.init(); Sound.play('giggle'); Sound.tap(k++);
+    const [x, y] = e.clientX == null ? [who.x, who.y - 80] : point(e); sparkle(x, y, 14);
+    if (!who.busy) { who.busy = true; const { x: ox, y: oy, s } = who; who.to(ox, oy, s, 450, 45).then(() => who.busy = false, quiet); }
+  });
 }
 
 async function map() {
+  skippable = false;
   $('btnHome').hidden = $('btnRest').hidden = true; $('btnParent').hidden = false;
   $('bg').innerHTML = Art.bg('garden');
   const all = MISSIONS.every(m => Store.d.done[m.id]);
@@ -79,12 +86,14 @@ $('defs').innerHTML = Art.defs;
 $('restIcon').innerHTML = Art.flower('#ff9db4', 1);
 $('btnStart').onclick = () => {
   Sound.init(); Sound.play('sparkle'); $('btnStart').hidden = true;
-  scene(async () => { await title(); await say('안녕! 나는 요정 공주 이서야. 나랑 같이 놀자!'); scene(map); });
+  scene(() => Store.d.done.hello ? map() : runMission(MISSIONS[0])); // 처음이면 지도 없이 바로 놀이로
 };
+$('world').addEventListener('pointerdown', () => { if (skippable && !paused) Voice.stop(); });
 $('btnHome').onclick = () => { Sound.play('pop'); scene(map); };
 $('btnRest').onclick = rest;
 $('btnBack').onclick = endRest;
 $('btnParent').onclick = () => Parent.open();
+addEventListener('pointerup', () => Sound.init()); // 터치 기기는 손을 뗄 때 소리가 풀림
 Voice.set(Store.d.voice); Sound.music(Store.d.music);
 addEventListener('unhandledrejection', e => { if (e.reason instanceof Stop) e.preventDefault(); });
 document.addEventListener('visibilitychange', () => { Sound.sleep(document.hidden); if (document.hidden) Voice.stop(); });

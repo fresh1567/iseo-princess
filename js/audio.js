@@ -69,6 +69,7 @@ const Sound = (() => {
   }
   return {
     init, play: n => fx[n] && fx[n](),
+    tap: i => bell([523, 587, 659, 784, 880, 1047, 1175, 1319][i % 8], 0, .11),
     music(v) { musicOn = v; },
     duck(v) { if (ac) musicBus.gain.setTargetAtTime(v ? .22 : .5, ac.currentTime, .15); },
     sleep(v) { if (ac) v ? ac.suspend() : ac.resume(); }

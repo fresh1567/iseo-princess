@@ -1,5 +1,5 @@
 /* 미션 = 이야기 → 마음 크기 고르기 → 해 보기(작은 노출) → 바로 없애지 않고 기다리기 → 다시 마음 보기 → 별 → 진짜로 해 보기 */
-let iseo, cloudA;
+let iseo, cloudA, skippable = false;
 const quiet = () => {};
 const clearStage = () => { for (const l of ['bg', 'props', 'actors', 'fx']) $(l).innerHTML = ''; };
 const card = (inner, w = 120, h = 120) => `<g><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="26" fill="#fffaf3" stroke="#fff" stroke-width="6"/>${inner}</g>`;
@@ -19,34 +19,31 @@ const MISSIONS = [
   {
     id: 'hello', bg: 'garden', title: '콩닥구름과 인사하기',
     async play() {
-      await say('안녕! 나는 요정 공주 이서야.');
-      cloudA = new Actor(Art.cloud(), 1100, 260, .8);
-      await cloudA.to(570, 260, .8, 1300);
-      await say('얘는 콩닥구름이야. 무섭거나 찝찝한 마음이 들면 뿅 나타나.');
-      await say('안녕… 나는 걱정이 많아.', 'cloud');
+      cloudA = new Actor(Art.cloud(), 1000, 260, .8);
+      cloudA.to(570, 260, .8, 600).catch(quiet);
+      /* 나오자마자 누를 수 있고, 설명은 누를 때마다 한마디씩 */
+      const talk = [['까르르! 간지러워!', 'cloud'], ['나는 콩닥구름이야!', 'cloud'], ['무서운 마음이 들면 뿅 나타나!', 'cloud']];
       let n = 0;
       await until(res => {
         hint(590, 280);
         onTap(cloudA.el, '콩닥구름에게 인사하기', () => {
-          unhint(); Sound.play('giggle'); wobble(cloudA.el); sparkle(570, 260, 5);
-          if (++n === 3) { offTap(cloudA.el); res(); }
+          unhint(); Sound.play('giggle'); wobble(cloudA.el); sparkle(570, 260, 8); iseo.mood('joy');
+          const line = Voice.say(...talk[n]);
+          if (++n === 3) { offTap(cloudA.el); line.then(res); }
         });
-      }, '구름을 톡톡 눌러서 인사해 줘!');
+      }, '안녕, 나는 이서야! 구름을 톡톡 눌러 봐!');
       cloudA.cls('calm');
-      await say('헤헤, 간지러워!', 'cloud');
-      await say('구름이 커지면, 나랑 같이 꽃처럼 숨을 쉬어 보자.');
+      await say('구름이 커지면 꽃처럼 숨 쉬자!');
       const f = new Actor(Art.flower('#ff9db4', 2.6), 570, 520, .5, 'props');
-      for (let i = 0; i < 2; i++) {
-        Voice.say('코로 숨을 들이마시고'); await f.to(570, 520, 1.25, 3500);
-        Voice.say('입으로 후우'); await f.to(570, 520, .5, 4000);
-      }
+      Voice.say('코로 숨을 들이마시고'); await f.to(570, 520, 1.25, 3200);
+      Voice.say('입으로 후우'); await f.to(570, 520, .5, 3600);
       await say('구름이 옆에 있어도 우리는 재미있게 놀 수 있어!');
     }
   },
   {
     id: 'paint', bg: 'garden', title: '알록달록 손가락 물감',
-    story: '우와, 나비가 색깔 옷을 입고 싶대. 손가락 물감으로 칠해 볼까?', worry: '으악, 손에 물감이 묻으면 어떡해!',
-    waitCloud: '빨리 손 닦아! 빨리!', waitIseo: '물감이 묻은 채로 조금만 놀아 보자. 꽃이 몇 송이 피나 볼까?',
+    story: '나비가 색깔 옷을 입고 싶대!', worry: '으악, 손에 물감이 묻으면 어떡해!',
+    waitCloud: '빨리 손 닦아! 빨리!', waitIseo: '닦지 말고 꽃을 기다려 보자!',
     real: '물감·풀·로션을 손가락 끝에 콕 묻히고, 노래 한 곡이 끝날 때까지 닦지 않고 놀아 보세요.',
     async play() {
       const cols = ['#ff9db4', '#5cc8ea', '#ffcf4d', '#b18cf0', '#8fdc9d', '#ff9d7a', '#5cc8ea', '#ffcf4d'];
@@ -76,8 +73,8 @@ const MISSIONS = [
   },
   {
     id: 'mud', bg: 'garden', title: '조물조물 진흙 컵케이크', need: 'paint',
-    story: '오늘은 진흙 컵케이크 가게를 열 거야. 진흙은 말랑말랑해!', worry: '진흙은 더러워! 만지지 마!',
-    waitCloud: '손이 끈적끈적해! 당장 씻자!', waitIseo: '끈적한 손 그대로 꽃을 기다려 보자. 할 수 있어!',
+    story: '진흙 컵케이크를 만들자!', worry: '진흙은 더러워! 만지지 마!',
+    waitCloud: '손이 끈적끈적해! 당장 씻자!', waitIseo: '끈적한 손 그대로 기다려 보자!',
     real: '모래·밀가루 반죽·점토를 손가락 → 손바닥 → 두 손 순서로 만져 보세요. 씻기는 놀이가 다 끝난 뒤에 한 번만.',
     async play() {
       const bowl = new Actor(`<g><ellipse cx="0" cy="8" rx="150" ry="46" fill="#ffb3c8"/><path d="M-150 8 Q-130 104 0 104 Q130 104 150 8Z" fill="#ff8fb3"/><ellipse cx="0" cy="4" rx="130" ry="35" fill="#8a5a44"/><ellipse cx="-36" cy="-6" rx="42" ry="9" fill="#b98a70" opacity=".6"/></g>`, 580, 590, 1, 'props');
@@ -100,8 +97,8 @@ const MISSIONS = [
   },
   {
     id: 'tag', bg: 'dress', title: '간질간질 새 드레스',
-    story: '새 드레스가 왔어! 그런데 목에 작은 꼬리표가 있네.', worry: '간질간질해! 못 입어! 빨리 벗어!',
-    waitCloud: '아직도 간질간질해! 벗자!', waitIseo: '간질간질해도 조금 더 입고 있어 보자. 몸이 천천히 익숙해질 거야.',
+    story: '새 드레스다! 어, 꼬리표가 있네.', worry: '간질간질해! 못 입어! 빨리 벗어!',
+    waitCloud: '아직도 간질간질해! 벗자!', waitIseo: '간질간질해도 조금만 더 입어 보자!',
     real: '조금 불편한 양말이나 옷을 집에서 1분만 입고 춤춰 보세요. 다음에는 2분, 3분으로 늘려요.',
     async play() {
       const d = new Actor(`<g><path d="M0 -92 v-14 q18 -4 12 -18 q-10 -12 -20 2 M0 -92 l-56 26 h112Z" fill="none" stroke="#c98a1b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><g transform="scale(2.3)">${Art.icons.tag}</g></g>`, 590, 430, 1, 'fx');
@@ -118,7 +115,7 @@ const MISSIONS = [
         d.el.addEventListener('pointerup', up); d.el.addEventListener('pointercancel', up);
       }, '드레스를 이서에게 입혀 줘!');
       d.el.remove(); iseo.cls('wear-lilac').cls('has-tag').mood('worry'); Sound.play('sparkle'); sparkle(iseo.x, 560, 14);
-      await say('앗, 목이 간질간질! 그래도 춤출 수 있을까?');
+      await say('앗, 간질간질!');
       let n = 0;
       await until(res => {
         hint(iseo.x + 20, 560); let busy = false;
@@ -126,14 +123,14 @@ const MISSIONS = [
           if (busy) return; busy = true; unhint(); iseo.mood('joy'); Sound.play('boing'); sparkle(iseo.x, 450, 8);
           iseo.to([330, 470, 560, 400, 230][n], 700, 1, 650, 90).then(() => { busy = false; if (++n === 5) { offTap(iseo.el); res(); } }, quiet);
         });
-      }, '이서를 콕 누르면 폴짝 춤을 춰! 다섯 번 눌러 줘.');
+      }, '나를 콕콕 눌러서 춤추자!');
       await say('간질간질해도 춤은 출 수 있네!');
     }
   },
   {
     id: 'puddle', bg: 'dress', title: '첨벙첨벙 물웅덩이', need: 'tag',
-    story: '비가 그쳤어! 반짝반짝 물웅덩이가 생겼네.', worry: '양말이 젖으면 싫어! 가지 마!',
-    waitCloud: '축축해! 옷 갈아입어야 해!', waitIseo: '양말이 축축해도 괜찮아. 꽃이 다 필 때까지 이대로 있어 보자.',
+    story: '우와, 반짝반짝 물웅덩이다!', worry: '양말이 젖으면 싫어! 가지 마!',
+    waitCloud: '축축해! 옷 갈아입어야 해!', waitIseo: '축축해도 이대로 기다려 보자!',
     real: '손등이나 양말에 물 한 방울을 묻히고, 마를 때까지 갈아입지 않고 놀아 보세요.',
     async play() {
       const items = [[400, 735], [560, 690], [710, 735], [600, 610], [430, 625]].map(([x, y], i) => ({
@@ -145,15 +142,15 @@ const MISSIONS = [
           if (i === 1) Voice.say('첨벙! 양말이 젖었어. 시원하다!');
         }
       }));
-      await inOrder(items, '물웅덩이를 콕 눌러 봐. 이서가 폴짝 뛸 거야!');
+      await inOrder(items, '물웅덩이를 콕! 폴짝 뛸게!');
       await wait(500); await iseo.to(230, 700, 1, 700, 60);
       await say('첨벙첨벙, 정말 신나!');
     }
   },
   {
     id: 'door', bg: 'town', title: '똑똑, 친구네 문 열기',
-    story: '여기는 친구들 마을이야. 문손잡이를 잡으면 친구를 만날 수 있어.', worry: '다른 사람이 만진 손잡이야! 만지지 마!',
-    waitCloud: '손잡이 만졌잖아! 손 닦아!', waitIseo: '닦지 않고 친구들이랑 놀아 보자. 꽃을 같이 기다리자!',
+    story: '똑똑! 문 뒤에 누가 있을까?', worry: '다른 사람이 만진 손잡이야! 만지지 마!',
+    waitCloud: '손잡이 만졌잖아! 손 닦아!', waitIseo: '닦지 말고 친구랑 놀자!',
     real: '엘리베이터 버튼이나 문손잡이를 직접 눌러 보고, 바로 닦지 않고 다섯까지 같이 세어 보세요.',
     async play() {
       const D = [[455, 455, '#ff9d7a', 'bunny'], [660, 455, '#8be0cf', 'cat'], [455, 690, '#b18cf0', 'bear'], [660, 690, '#ffb3c8', 'chick']];
@@ -175,8 +172,8 @@ const MISSIONS = [
   },
   {
     id: 'wash', bg: 'town', title: '바깥 화장실, 한 번이면 충분해', need: 'door',
-    story: '놀다가 쉬가 마려워. 바깥 화장실에 용감하게 가 보자!', worry: '우리 집 화장실이 아니야! 무서워!',
-    waitCloud: '또 씻어! 백 번 씻어야 해!', waitIseo: '깨끗하게 한 번 씻었으니 충분해. 더 씻지 않고 친구랑 꽃을 보자.',
+    story: '쉬 마려워! 바깥 화장실에 가 보자.', worry: '우리 집 화장실이 아니야! 무서워!',
+    waitCloud: '또 씻어! 백 번 씻어야 해!', waitIseo: '한 번 씻었으니 충분해!',
     real: '바깥 화장실에 다녀온 뒤 비누로 한 번만 씻고 나와요. 더 씻고 싶어 하면 “한 번이면 충분해” 하고 함께 밖으로 나가세요.',
     async play() {
       const door = add('props', `<g><path d="M-80 0 V-200 a80 80 0 0 1 160 0 V0Z" fill="#8be0cf" stroke="#fff" stroke-width="8"/><g transform="translate(0 -170) scale(.85)"><circle cy="-32" r="17" fill="#fff"/><path d="M0 -14 L30 40 H-30Z" fill="#fff" stroke="#fff" stroke-width="6" stroke-linejoin="round"/></g><circle cx="48" cy="-80" r="18" fill="#ffd34f" stroke="#c98a1b" stroke-width="4"/></g>`, 575, 690);
@@ -187,8 +184,8 @@ const MISSIONS = [
       await wait(400);
       await inOrder([{
         el: toilet, hx: 480, hy: 535, label: '변기 물 내리기', go() { Sound.play('flush'); wobble(toilet); drops(470, 600, '#5cc8ea', 8); iseo.mood('worry'); },
-        async after() { await wait(1600); await say('쏴아! 소리가 컸지만 금방 끝났어.'); iseo.mood('happy'); }
-      }], '쉬 다 했다! 파란 버튼을 눌러서 물을 내려 줘.');
+        async after() { await wait(1600); await say('쏴아! 금방 끝났네!'); iseo.mood('happy'); }
+      }], '파란 버튼을 콕! 물을 내리자.');
       await inOrder([{
         el: sink, hx: 690, hy: 560, label: '비누로 손 한 번 씻기', go() { Sound.play('water'); },
         async after() {
@@ -201,19 +198,19 @@ const MISSIONS = [
           }
           Sound.play('chime'); await say('깨끗해졌다! 한 번이면 충분해.');
         }
-      }], '이제 세면대를 눌러서 손을 씻자. 딱 한 번!');
+      }], '세면대를 콕! 손은 딱 한 번!');
       toilet.remove(); sink.remove(); $('bg').innerHTML = Art.bg('town');
       const pal = new Actor(Art.pal('bunny'), 660, 700, 1.3, 'props');
       await cloudA.to(560, 230, 1, 500);
       await say('잠깐! 또 씻어! 또 씻어!', 'cloud');
-      await inOrder([{ el: pal.el, hx: 670, hy: 620, label: '친구에게 가기', go() { Sound.play('giggle'); pal.cls('dance'); sparkle(660, 600, 10); iseo.mood('joy'); } }], '이미 씻었으니까 괜찮아. 토끼 친구를 눌러서 놀러 가자!');
+      await inOrder([{ el: pal.el, hx: 670, hy: 620, label: '친구에게 가기', go() { Sound.play('giggle'); pal.cls('dance'); sparkle(660, 600, 10); iseo.mood('joy'); } }], '한 번이면 돼! 토끼를 눌러서 놀러 가자!');
       await wait(700);
     }
   },
   {
     id: 'blocks', bg: 'room', title: '삐뚤빼뚤 블록 놀이',
-    story: '블록을 똑바로 쌓아 놨어. 우르르 무너뜨리면 재미있을까?', worry: '안 돼! 똑바로 줄 맞춰야 해!',
-    waitCloud: '삐뚤어졌어! 얼른 정리해!', waitIseo: '삐뚤빼뚤한 그대로 두고 꽃을 기다려 보자. 삐뚤해도 큰일 나지 않아.',
+    story: '블록을 와르르 무너뜨려 볼까?', worry: '안 돼! 똑바로 줄 맞춰야 해!',
+    waitCloud: '삐뚤어졌어! 얼른 정리해!', waitIseo: '삐뚤빼뚤 그대로 두어 보자!',
     real: '장난감 하나를 일부러 삐뚤게 놓고, 저녁 먹을 때까지 그대로 두어 보세요.',
     async play() {
       const cols = ['#ff7fa8', '#5cc8ea', '#ffcf4d', '#8fdc9d', '#b18cf0', '#ff9d7a'];
@@ -228,14 +225,14 @@ const MISSIONS = [
           after: () => tween(750, (e, k) => el.setAttribute('transform', `translate(${x + (a - x) * k} ${y + (b - y) * k - Math.sin(k * Math.PI) * 110}) rotate(${(r + 360) * k})`))
         };
       }).reverse();
-      await inOrder(items, '꼭대기 블록부터 콕콕! 와르르 무너뜨려 줘.');
+      await inOrder(items, '꼭대기 블록부터 콕콕!');
       await say('와르르! 삐뚤빼뚤 블록 마을이 됐어.');
     }
   },
   {
     id: 'change', bg: 'room', title: '깜짝! 바뀐 계획', need: 'blocks',
-    story: '선물 상자가 왔어! 내가 생각한 거랑 다른 게 나올 수도 있대.', worry: '다르면 싫어! 원래대로 해야 해!',
-    waitCloud: '원래 계획이 아니잖아! 다시 해!', waitIseo: '계획이 바뀌어도 재미있을 수 있어. 꽃을 보면서 기다려 보자.',
+    story: '선물이 왔어! 뭐가 나올까?', worry: '다르면 싫어! 원래대로 해야 해!',
+    waitCloud: '원래 계획이 아니잖아! 다시 해!', waitIseo: '달라도 괜찮아. 꽃을 기다려 보자!',
     real: '하루에 한 번 작은 “깜짝 바꾸기”를 해 보세요. 다른 컵으로 마시기, 다른 길로 가기처럼 아주 작은 것부터.',
     async play() {
       const cup = c => `<g><path d="M19 -14 q24 0 18 18 q-4 12 -21 12" fill="none" stroke="${c}" stroke-width="8"/><path d="M-26 -26 H20 L14 28 H-20Z" fill="${c}" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>`;
@@ -243,9 +240,9 @@ const MISSIONS = [
       const umb = `<g><path d="M-38 4 a38 38 0 0 1 76 0 q-13 -12 -25 0 q-13 -12 -26 0 q-12 -12 -25 0Z" fill="#b18cf0"/><path d="M0 0 V28 q0 10 12 8" stroke="#8b6aa8" stroke-width="6" fill="none" stroke-linecap="round"/></g>`;
       const cake = `<g><path d="M-32 30 V-2 H32 V30Z" fill="#ffd9e6"/><path d="M-32 0 q8 14 16 2 q8 14 16 0 q8 14 16 0 q8 12 16 -2 v-10 H-32Z" fill="#ff7fa8"/><circle cy="-18" r="10" fill="#e0405f"/></g>`;
       const ban = `<path d="M-32 -12 C-20 34 24 34 36 -18 C40 -26 30 -32 26 -22 C16 6 -10 6 -22 -16 C-28 -24 -36 -20 -32 -12Z" fill="#ffd84f" stroke="#e8a92f" stroke-width="3"/>`;
-      const T = [[cup('#ff7fa8'), cup('#5cc8ea'), '나는 분홍 컵을 생각했어.', '어? 파란 컵이네! 파란 컵으로 마셔도 맛있어.'],
-        [sun, umb, '햇님이 나와서 소풍 갈 줄 알았어.', '앗, 비가 와! 그럼 예쁜 우산 놀이를 하자.'],
-        [cake, ban, '간식은 케이크일까?', '바나나다! 바나나도 달콤하지. 냠냠!']];
+      const T = [[cup('#ff7fa8'), cup('#5cc8ea'), '분홍 컵일까?', '어? 파란 컵! 파란 컵도 좋아!'],
+        [sun, umb, '햇님이 나올까?', '앗, 비다! 우산 놀이 하자!'],
+        [cake, ban, '케이크일까?', '바나나다! 냠냠!']];
       for (const [want, got, a, b] of T) {
         iseo.mood('happy');
         const bub = add('fx', `<g class="bloom"><circle cx="-62" cy="78" r="9" fill="#fffaf3"/><circle cx="-46" cy="58" r="14" fill="#fffaf3"/>${card(want)}</g>`, 400, 290);
@@ -261,6 +258,23 @@ const MISSIONS = [
   }
 ];
 
+/* 들어오자마자 누를 거리: 커다란 그림을 세 번 톡톡. 이야기는 누르는 동안 들려줌 */
+const TEASE = { paint: ['squish', '#5cc8ea'], mud: ['squish', '#8a5a44'], tag: ['boing', '#b18cf0'], puddle: ['splash', '#5cc8ea'], door: ['door', '#ffd34f'], wash: ['water', '#5cc8ea'], blocks: ['tumble', '#ffcf4d'], change: ['pop', '#8be0cf'] };
+async function tease(m) {
+  const [snd, col] = TEASE[m.id], big = new Actor(`<g class="bloom"><circle r="62" fill="#fffaf3" stroke="#fff" stroke-width="5"/>${Art.icons[m.id]}</g>`, 570, 470, 2, 'props');
+  let n = 0;
+  await until(res => {
+    hint(600, 510);
+    onTap(big.el, '톡톡 누르기', () => {
+      if (n === 3) return;
+      unhint(); n++; Sound.play(snd); Sound.tap(n * 2); drops(570, 460, col, 14); sparkle(570, 460, 8); wobble(big.el); iseo.mood('joy');
+      big.to(570, 470, 2 + n * .22, 180).then(() => { if (n === 3) res(); }, quiet);
+    });
+  }, m.story);
+  offTap(big.el); sparkle(570, 460, 20); Sound.play('sparkle');
+  await big.to(570, 470, .05, 260); big.el.remove();
+}
+
 /* 마음 온도계: 글자 대신 구름 크기 세 개. 정답은 없음 */
 async function feeling(q) {
   const layer = add('fx', '<g><rect x="-1600" y="-1200" width="4000" height="3200" fill="#fff3dc" opacity=".9"/></g>');
@@ -273,7 +287,7 @@ async function feeling(q) {
       return g;
     });
   }, q);
-  await say(['콩닥구름이 조그맣구나. 알려 줘서 고마워.', '콩닥콩닥, 구름이 조금 크구나. 알려 줘서 고마워.', '구름이 아주 크구나. 그래도 괜찮아. 알려 줘서 고마워.'][v - 1]);
+  await say(['조그맣구나! 고마워.', '조금 크구나! 고마워.', '아주 크구나. 그래도 괜찮아!'][v - 1]);
   all.forEach(o => o.remove()); layer.remove();
   return v;
 }
@@ -282,21 +296,28 @@ async function feeling(q) {
 async function waitPhase(m) {
   iseo.mood('worry'); cloudA.cls('calm', false).cls('shiver');
   cloudA.to(560, 230, 1.15, 600).catch(quiet); Sound.play('grow');
+  const pad = add('fx', '<g><rect x="-1600" y="-1200" width="4000" height="3200" fill="#fff" fill-opacity="0"/></g>');
+  const toys = [Art.flower('#ff9db4', 1.1), '<path transform="scale(2.6)" d="M0 9 C-16 -2 -8 -13 0 -5 C8 -13 16 -2 0 9Z" fill="#ff5f9b"/>', `<path d="${Art.starPath(28)}" fill="#ffd34f"/>`, Art.flower('#b18cf0', 1.1)];
+  let taps = 0;
+  pad.addEventListener('pointerdown', e => {
+    if (paused) return;
+    const [x, y] = point(e), g = add('fx', `<g class="bloom">${toys[taps % 4]}</g>`, x, y);
+    g.classList.add('nohit'); Sound.tap(taps++); sparkle(x, y, 4);
+    tween(1500, (e, k) => g.setAttribute('transform', `translate(${x + Math.sin(k * 7) * 18} ${y - 150 * k}) scale(${k < .7 ? 1 : (1 - k) / .3})`)).then(() => g.remove(), quiet);
+  });
   await say(m.waitCloud, 'cloud');
   iseo.mood('happy'); cloudA.cls('shiver', false);
-  await say(m.waitIseo);
-  const pad = add('fx', '<g><rect x="-1600" y="-1200" width="4000" height="3200" fill="#fff" fill-opacity="0"/></g>');
-  pad.addEventListener('pointerdown', e => { if (!paused) { const [x, y] = point(e); sparkle(x, y, 4); Sound.play('pop'); } });
-  const lines = { 1: '기다리는 동안 아무 데나 콕콕 눌러 봐. 반짝반짝!', 3: '구름이 조금씩 가벼워지기도 해. 그대로여도 괜찮아.' };
+  Voice.say(m.waitIseo);
+  const lines = { 1: '아무 데나 콕콕! 반짝반짝!', 3: '구름이 그대로여도 괜찮아.' };
   const sizes = [1.2, 1.05, .9, .75, .6];
   for (let i = 0; i < 5; i++) {
     if (lines[i]) Voice.say(lines[i]);
-    await cloudA.to(560, 230, sizes[i], 4600);
+    await cloudA.to(560, 230, sizes[i], 3400);
     add('fx', `<g class="bloom"><path d="M0 0 V-62" stroke="#5aa884" stroke-width="8" stroke-linecap="round"/><path d="M0 -20 q22 -18 28 0 q-14 10 -28 0Z" fill="#5aa884"/><g transform="translate(0 -72)">${Art.flower(['#ff7fa8', '#ffcf4d', '#b18cf0', '#5cc8ea', '#ff9d7a'][i], 1.15)}</g></g>`, 370 + i * 90, 785).classList.add('nohit');
     Sound.play('chime');
   }
   pad.remove(); cloudA.cls('calm'); iseo.mood('joy').cls('dance');
-  await say('꽃이 다 폈어! 구름이 있어도 우리는 기다릴 수 있었어.');
+  await say('꽃이 다 폈어! 우리가 기다렸어!');
   iseo.cls('dance', false).mood('happy');
 }
 
@@ -316,7 +337,7 @@ async function reward(m) {
   await st.to(wx, wy, .3, 1200, 90);
   st.el.remove(); document.querySelector(`.win[data-i="${idx}"]`).classList.add('on');
   sparkle(wx, wy, 16); Sound.play('sparkle');
-  await say('반짝! 용기로 성에 불을 하나 켰어. 콩닥구름이랑 같이 해냈네!');
+  await say('반짝! 용기로 성에 불을 켰어!');
 }
 
 /* 진짜로 해 보기: 화면 속 연습을 생활로 옮기는 부모님 카드 */
@@ -329,7 +350,7 @@ async function realLife(m) {
   const did = await until(res => {
     onTap(btn(450, '#ff7fa8', '<path d="M0 32 C-54 -6 -26 -44 0 -18 C26 -44 54 -6 0 32Z" fill="#fff"/>'), '진짜로 해 봤어요', () => res(true));
     onTap(btn(630, '#8b7cc8', '<path d="M12 -32 A34 34 0 1 0 32 16 A28 28 0 0 1 12 -32Z" fill="#ffe59a"/>'), '다음에 할래요', () => res(false));
-  }, '이제 엄마 아빠를 불러서 진짜로 해 볼까? 해 봤으면 하트, 다음에 할 거면 달님을 눌러 줘.');
+  }, '엄마 아빠랑 진짜로 해 볼까? 했으면 하트, 나중에 하려면 달님!');
   $('fx').innerHTML = ''; note.hidden = true;
   if (did) {
     Store.d.real[m.id] = (Store.d.real[m.id] || 0) + 1; Store.save();
@@ -341,23 +362,24 @@ async function realLife(m) {
 async function runMission(m) {
   $('btnHome').hidden = $('btnRest').hidden = false; $('btnParent').hidden = true;
   $('bg').innerHTML = Art.bg(m.bg);
-  iseo = new Actor(Art.iseo(), -160, 700); await iseo.to(230, 700, 1, 900, 50);
+  iseo = new Actor(Art.iseo(), -160, 700); iseo.to(230, 700, 1, 600, 50).catch(quiet);
   let before = null;
   if (m.id === 'hello') await m.play();
   else {
-    await say(m.story);
-    cloudA = new Actor(Art.cloud(), 1100, 230, .5); iseo.mood('worry'); cloudA.cls('shiver'); Sound.play('grow');
-    await cloudA.to(560, 230, 1, 900);
+    await tease(m);
+    skippable = true; // 구름의 말은 화면을 누르면 바로 넘어감
+    cloudA = new Actor(Art.cloud(), 1000, 230, .5); iseo.mood('worry'); cloudA.cls('shiver'); Sound.play('grow');
+    cloudA.to(560, 230, 1, 500).catch(quiet);
     await say(m.worry, 'cloud');
-    before = await feeling('네 마음속 콩닥구름은 지금 얼마나 커? 콕 눌러 줘.');
+    skippable = false;
+    before = await feeling('네 콩닥구름은 얼마나 커?');
     cloudA.cls('shiver', false).to(690, 150, .5, 700).catch(quiet); iseo.mood('happy');
-    await say('구름아, 옆에서 구경해. 우리는 조금만 해 볼게!');
     await m.play();
     await waitPhase(m);
   }
   const after = await feeling('지금은 콩닥구름이 얼마나 커?');
   Store.d.log.push({ id: m.id, t: Date.now(), b: before, a: after }); Store.d.log = Store.d.log.slice(-200); Store.save();
-  await say(after === 3 ? '구름이 커도 해 본 게 진짜 용기야!' : '끝까지 해 본 너는 정말 멋져!');
+  await say(after === 3 ? '구름이 커도 해 본 게 진짜 용기야!' : '해냈어! 정말 멋져!');
   await reward(m);
   if (m.real) await realLife(m);
   if (!Store.d.party && MISSIONS.every(x => Store.d.done[x.id])) { Store.d.party = true; Store.save(); scene(party); } else scene(map);
