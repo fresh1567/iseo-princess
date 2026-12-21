@@ -87,7 +87,7 @@ const Voice = (() => {
   }
   if (syn) { load(); syn.addEventListener && syn.addEventListener('voiceschanged', load); }
 
-  const cast = { iseo: { pitch: 1.55, rate: .95 }, cloud: { pitch: .75, rate: .92 } };
+  const cast = { iseo: { pitch: 1.15, rate: 1 }, cloud: { pitch: .9, rate: .95 } };
   function stop() { if (syn) syn.cancel(); if (cur) cur(); }
 
   /* 말이 끝나면 끝나는 약속. 음성이 없거나 멈춰도 자막 시간만큼 지나면 반드시 진행됨 */
