@@ -2,75 +2,84 @@
 const Art = (() => {
   const mirror = s => s + `<g transform="scale(-1 1)">${s}</g>`;
 
-  /* 이서 공주: 발끝이 (0,0), 키 약 340 */
+  /* 이서 공주: 발끝이 (0,0), 키 약 345. 머리는 따로 묶어 비율을 맞춤 */
   function iseo() {
     const heart = (x, y, s, f) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 9 C-16 -2 -8 -13 0 -5 C8 -13 16 -2 0 9Z" fill="${f}"/>`;
     const gleam = (x, y, r, f = '#fff') => `<g transform="translate(${x} ${y})"><path class="twinkle" style="animation-delay:${-(Math.abs(x) % 4)}s" d="${starPath(r, 4, .3)}" fill="${f}"/></g>`;
     const wing = `<g class="wing">
-      <path d="M-14 -134 C-58 -222 -176 -226 -174 -160 C-172 -114 -84 -104 -14 -122Z" fill="url(#gWing)" stroke="#fff" stroke-width="3.5"/>
-      <path d="M-14 -116 C-74 -112 -144 -78 -120 -40 C-100 -14 -38 -58 -14 -104Z" fill="url(#gWing)" stroke="#fff" stroke-width="3.5"/>
-      <path d="M-30 -134 C-72 -174 -118 -186 -150 -168 M-30 -126 C-70 -140 -110 -142 -140 -136 M-30 -110 C-64 -98 -90 -78 -102 -54" fill="none" stroke="#fff" stroke-width="2.5" opacity=".85" stroke-linecap="round"/>
-      ${heart(-128, -156, 1, '#ffc4e0')}${heart(-98, -60, .8, '#ffc4e0')}</g>`;
-    /* 풍성한 웨이브 양갈래 */
-    const tail = `<g class="tail"><path d="M-56 -292 C-104 -334 -172 -300 -163 -244 C-160 -216 -180 -200 -173 -172 C-168 -150 -142 -142 -128 -156 C-141 -160 -143 -174 -132 -183 C-108 -200 -97 -222 -95 -242 C-91 -256 -80 -259 -62 -256Z" fill="url(#gHair)"/>
-      <path d="M-92 -296 C-134 -298 -146 -262 -141 -236 C-138 -212 -156 -200 -157 -178" fill="none" stroke="#ffd3c4" stroke-width="6" stroke-linecap="round" opacity=".75"/>
-      <path d="M-84 -278 C-116 -274 -122 -244 -117 -222 C-115 -208 -124 -200 -134 -192" fill="none" stroke="#a65f6b" stroke-width="3.5" stroke-linecap="round" opacity=".45"/></g>`;
-    const bow = `<g transform="translate(-71 -277) rotate(-26)"><path d="M-3 4 L-15 30 L-4 25 L2 33 L4 4Z" fill="#f2689a"/><path d="M0 0 C-8 -24 -36 -22 -32 0 C-36 20 -8 22 0 0 C8 -24 36 -22 32 0 C36 20 8 22 0 0Z" fill="#ff7fb0" stroke="#fff" stroke-width="2.5"/><path d="M-8 0 Q-18 -7 -25 -5 M8 0 Q18 -7 25 -5" stroke="#ffc4dc" stroke-width="3.5" fill="none" stroke-linecap="round"/><circle r="8" fill="#ffe27a" stroke="#fff" stroke-width="2.5"/></g>`;
-    const leg = `<path d="M-19 -62 V-20" stroke="#ffe3d6" stroke-width="17" stroke-linecap="round"/>
-      <path d="M-19 -30 V-16" stroke="#fff" stroke-width="19" stroke-linecap="round"/><path d="M-30 -32 q5 6 10 0 q6 6 12 0" fill="none" stroke="#ffb3d1" stroke-width="4" stroke-linecap="round"/>
-      <path d="M-42 -3 C-44 -21 -8 -23 -5 -3Z" fill="#ff7fb0"/>${heart(-23, -13, .7, '#fff')}`;
-    const eye = `<g class="eye"><ellipse cx="-33" cy="-223" rx="17" ry="22" fill="#3b2050"/>
-      <ellipse cx="-33" cy="-217" rx="14" ry="15.5" fill="url(#gIris)"/><ellipse cx="-33" cy="-222" rx="6.5" ry="8.5" fill="#3b2050"/>
-      <circle cx="-39" cy="-232" r="7" fill="#fff"/><circle cx="-26" cy="-212" r="3.6" fill="#fff"/><path transform="translate(-39 -211)" d="${starPath(5, 4, .35)}" fill="#fff"/>
-      <path d="M-52 -230 C-49 -249 -22 -253 -16 -234 M-51 -233 l-10 -4 M-48 -241 l-8 -8 M-41 -246 l-4 -9" fill="none" stroke="#3b2050" stroke-width="4" stroke-linecap="round"/></g>`;
-    const eyeShut = `<path d="M-49 -219 Q-33 -240 -17 -219 M-49 -221 l-8 -3 M-45 -227 l-7 -6" fill="none" stroke="#3b2050" stroke-width="4.5" stroke-linecap="round"/>`;
-    const skirt = `M-34 -116 C-66 -102 -98 -70 -103 -42 Q-88 -24 -70 -40 Q-52 -20 -35 -37 Q-17 -18 0 -36 Q17 -18 35 -37 Q52 -20 70 -40 Q88 -24 103 -42 C98 -70 66 -102 34 -116Z`;
-    const hand = (x, y) => `<circle cx="${x}" cy="${y}" r="11.5" fill="#ffe3d6"/>`;
-    const sleeve = `<ellipse cx="-41" cy="-147" rx="19" ry="16" class="d2"/><path d="M-56 -137 q4 8 9 2 q5 8 11 1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`;
-    return `<g class="iseo mood-happy"><ellipse cx="0" cy="0" rx="68" ry="9" fill="#43264d" opacity=".16"/>
-      <g class="is-body">
-      ${mirror(wing)}${mirror(tail)}
-      <path d="M-82 -240 C-100 -350 100 -350 82 -240 C90 -206 100 -184 88 -160 C80 -140 58 -142 52 -154 L-52 -154 C-58 -142 -80 -140 -88 -160 C-100 -184 -90 -206 -82 -240Z" fill="url(#gHair)"/>
+      <path d="M-10 -132 C-46 -226 -160 -248 -168 -184 C-172 -138 -84 -112 -10 -122Z" fill="url(#gWing)" stroke="#fff" stroke-width="3"/>
+      <path d="M-10 -118 C-66 -118 -140 -92 -122 -50 C-106 -20 -40 -58 -10 -106Z" fill="url(#gWing)" stroke="#fff" stroke-width="3"/>
+      <path d="M-26 -136 C-62 -184 -112 -208 -146 -192 M-26 -128 C-66 -148 -110 -160 -144 -160 M-26 -112 C-60 -104 -92 -86 -106 -62" fill="none" stroke="#fff" stroke-width="2.2" opacity=".85" stroke-linecap="round"/>
+      ${heart(-126, -178, 1, '#ffc4e0')}${heart(-98, -72, .8, '#ffc4e0')}</g>`;
+    /* 허리까지 내려오는 물결 양갈래 */
+    const tail = `<g class="tail"><path d="M-58 -288 C-104 -322 -164 -292 -158 -234 C-154 -196 -184 -176 -174 -134 C-168 -104 -138 -84 -108 -94 C-126 -102 -134 -116 -124 -136 C-108 -166 -86 -196 -88 -232 C-89 -250 -78 -260 -58 -258Z" fill="url(#gHair)"/>
+      <path d="M-86 -296 C-130 -300 -146 -262 -141 -232 C-137 -200 -164 -176 -158 -140 C-155 -122 -146 -110 -134 -104" fill="none" stroke="#ffe0dc" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+      <path d="M-80 -278 C-112 -276 -120 -246 -114 -222 C-108 -194 -140 -172 -142 -142 M-76 -264 C-100 -258 -102 -230 -100 -212 C-99 -194 -112 -178 -122 -160" fill="none" stroke="#a65f7b" stroke-width="2.6" stroke-linecap="round" opacity=".4"/></g>`;
+    const bow = `<g transform="translate(-68 -276) rotate(-24) scale(.86)"><path d="M-3 4 C-8 18 -14 28 -20 40 L-7 34 L0 44 C4 30 5 18 4 4Z" fill="#f2689a"/><path d="M0 0 C-8 -26 -40 -24 -35 0 C-40 22 -8 24 0 0 C8 -26 40 -24 35 0 C40 22 8 24 0 0Z" fill="#ff86b6" stroke="#fff" stroke-width="2.5"/><path d="M-8 0 Q-19 -9 -28 -7 M-9 3 Q-18 9 -26 9 M8 0 Q19 -9 28 -7 M9 3 Q18 9 26 9" stroke="#ffd0e4" stroke-width="3" fill="none" stroke-linecap="round"/><circle r="8" fill="#ffe27a" stroke="#fff" stroke-width="2.5"/></g>`;
+    const leg = `<path d="M-15 -66 C-17 -46 -15 -32 -15 -16" fill="none" stroke="#ffe3d6" stroke-width="13" stroke-linecap="round"/>
+      <path d="M-15 -30 V-14" stroke="#fff" stroke-width="14.5" stroke-linecap="round"/><path d="M-24 -33 q4.5 5 9 0 q4.5 5 9 0" fill="none" stroke="#ffb3d1" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M-33 -3 C-34 -17 -24 -17 -19 -14 C-12 -19 -4 -14 -4 -3 Q-18 1 -33 -3Z" fill="#ff7fb0"/>${heart(-19, -11, .55, '#fff')}`;
+    /* 눈: 빛이 두 눈 모두 같은 쪽에서 들어오게 */
+    const eye = s => `<g transform="translate(${s * 39} -212) scale(1.12)"><ellipse rx="27" ry="30" fill="#fff" stroke="#c77aa8" stroke-width="1.6"/>
+      <ellipse cx="${-s * 1.5}" cy="2" rx="21.5" ry="26" fill="url(#gIris)"/><ellipse cx="${-s * 1.5}" cy="0" rx="11.5" ry="14.5" fill="#43184f"/>
+      <path d="M-15 15 Q0 30 13 15 Q9 26 -1 27 Q-11 26 -15 15Z" fill="#ffe0f6" opacity=".9"/>
+      <circle cx="-8" cy="-10" r="9.5" fill="#fff"/><circle cx="8" cy="10" r="5" fill="#fff"/><circle cx="-10" cy="10" r="2.4" fill="#fff" opacity=".9"/><path transform="translate(8 -9)" d="${starPath(5, 4, .35)}" fill="#fff"/>
+      <path d="M${-s * 25} -12 C${-s * 18} -37 ${s * 17} -39 ${s * 27} -9 L${s * 36} -17 M${s * 20} -23 L${s * 28} -32 M${s * 27.5} -4 L${s * 36} -5" fill="none" stroke="#5b2456" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+    const eyeShut = `<path d="M-62 -204 Q-38 -236 -14 -204 M-60 -208 l-9 -4 M-55 -216 l-8 -7" fill="none" stroke="#4a1f4d" stroke-width="6" stroke-linecap="round"/>`;
+    const skirt = `M-19 -138 C-46 -124 -88 -92 -98 -54 Q-84 -38 -66 -51 Q-50 -34 -33 -48 Q-17 -31 0 -47 Q17 -31 33 -48 Q50 -34 66 -51 Q84 -38 98 -54 C88 -92 46 -124 19 -138Z`;
+    const tier = (k, c, w = k) => `<path d="${skirt}" class="${c}" transform="translate(0 ${-138 * (1 - k)}) scale(${w} ${k})"/>`;
+    const lace = (k, w = k) => `<path d="M-90 -62 Q-78 -48 -64 -61 Q-49 -45 -32 -59 Q-16 -42 0 -58 Q16 -42 32 -59 Q49 -45 64 -61 Q78 -48 90 -62" transform="translate(0 ${-138 * (1 - k)}) scale(${w} ${k})" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray=".5 7.5" stroke-linecap="round"/>`;
+    const sleeve = `<path d="M-22 -190 C-38 -200 -56 -186 -52 -170 C-48 -160 -30 -162 -22 -172Z" class="d2"/><path d="M-53 -170 q5 6 10 0 q5 6 10 -1 q5 4 9 -2" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/>`;
+    const hand = (x, y, s) => `<circle cx="${x}" cy="${y}" r="8.6" fill="#ffe3d6"/><path d="M${x + s * 4} ${y - 4} l${s * 7} -4" stroke="#ffe3d6" stroke-width="5.5" stroke-linecap="round"/>`;
+    return `<g class="iseo mood-happy"><ellipse cx="0" cy="0" rx="58" ry="8" fill="#43264d" opacity=".16"/>
+      <g class="is-body"><g transform="scale(.92)">
+      <g transform="translate(0 -40)">${mirror(wing)}</g>
+      <g transform="translate(0 -44.5) scale(.96)">${mirror(`<g transform="translate(-10 0)">${tail}</g>`)}
+        <path d="M-74 -240 C-90 -344 90 -344 74 -240 C84 -204 92 -168 74 -138 C58 -126 40 -130 30 -146 L-30 -146 C-40 -130 -58 -126 -74 -138 C-92 -168 -84 -204 -74 -240Z" fill="url(#gHairB)" transform="scale(1.14 1)"/></g>
       ${mirror(leg)}
-      <g class="dress"><path d="${skirt}" fill="#fff" transform="translate(0 5) scale(1.03 1)"/><path d="${skirt}" class="d2"/>
-      <path d="${skirt}" class="d3" transform="translate(0 -13) scale(.93 .89)"/><path d="${skirt}" class="d1" transform="translate(0 -33) scale(.76 .72)"/>
-      <path d="M-70 -57 Q-52 -40 -34 -55 Q-17 -38 0 -54 Q17 -38 34 -55 Q52 -40 70 -57" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray=".5 8" stroke-linecap="round"/>
-      <path d="M-31 -162 Q0 -150 31 -162 L36 -111 Q0 -100 -36 -111Z" class="d1"/>
-      <path d="M-29 -160 Q0 -147 29 -160" stroke="#fff" stroke-width="7" stroke-dasharray=".5 8.5" stroke-linecap="round" fill="none"/>
-      <path d="M-36 -114 Q0 -103 36 -114" stroke="#ffe27a" stroke-width="8" fill="none" stroke-linecap="round"/>
-      <path d="M0 -108 C-6 -124 -28 -122 -24 -107 C-28 -93 -6 -93 0 -107 C6 -93 28 -93 24 -107 C28 -122 6 -124 0 -108Z" fill="#fff"/>${heart(0, -108, .95, '#ff5f9b')}
-      ${heart(0, -134, 1.05, '#fff')}${gleam(-58, -76, 8)}${gleam(52, -80, 7)}${gleam(-14, -74, 6)}${gleam(24, -66, 7)}${gleam(-82, -48, 6)}${gleam(83, -50, 6)}</g>
-      <g class="arm arm-l"><path d="M-37 -146 Q-60 -134 -70 -110" stroke="#ffe3d6" stroke-width="16" fill="none" stroke-linecap="round"/>${hand(-71, -108)}
-        <path d="M-73 -124 l15 7" stroke="#ffe27a" stroke-width="5" stroke-linecap="round"/>${sleeve}
-        <g class="ov paint"><circle cx="-74" cy="-106" r="8" fill="#5cc8ea"/><circle cx="-65" cy="-101" r="5" fill="#ffcf4d"/><circle cx="-66" cy="-120" r="4" fill="#ff7fa8"/></g>
-        <g class="ov mud"><path d="M-84 -108 q4 -14 16 -12 q12 4 8 16 q-6 10 -16 7 q-10 -3 -8 -11Z" fill="#8a5a44"/></g></g>
-      <g class="arm arm-r"><path d="M37 -146 Q60 -136 72 -122" stroke="#ffe3d6" stroke-width="16" fill="none" stroke-linecap="round"/>
-        <path d="M66 -112 L116 -140" stroke="#fff" stroke-width="6" stroke-linecap="round"/>${hand(74, -118)}
+      <path d="M-7 -208 V-186 Q0 -180 7 -186 V-208Z" fill="#fbd3c6"/>
+      <g class="dress">${tier(1.05, 'd4', 1.03)}${tier(1, 'd2')}${lace(1)}${tier(.8, 'd3', .86)}${lace(.8, .86)}${tier(.58, 'd1', .7)}${lace(.58, .7)}
+        <path d="M-22 -190 C-14 -196 -6 -188 0 -183 C6 -188 14 -196 22 -190 C27 -170 22 -152 19 -136 Q0 -129 -19 -136 C-22 -152 -27 -170 -22 -190Z" class="d1"/>
+        <path d="M-22 -190 C-14 -196 -6 -188 0 -183 C6 -188 14 -196 22 -190" stroke="#fff" stroke-width="5" stroke-dasharray=".5 6.5" stroke-linecap="round" fill="none"/>
+        <path d="M-9 -172 V-140 M9 -172 V-140" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+        <path d="M-20 -138 Q0 -130 20 -138" stroke="#ffe27a" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M0 -135 C-6 -150 -26 -148 -22 -134 C-26 -121 -6 -121 0 -134 C6 -121 26 -121 22 -134 C26 -148 6 -150 0 -135Z" fill="#fff"/><path d="M-3 -128 q-4 16 -12 24 M3 -128 q4 16 12 24" stroke="#fff" stroke-width="4.5" fill="none" stroke-linecap="round"/>${heart(0, -135, .85, '#ff5f9b')}
+        ${gleam(-52, -84, 7)}${gleam(48, -88, 6)}${gleam(-20, -78, 5)}${gleam(24, -74, 6)}${gleam(-78, -64, 5)}${gleam(78, -66, 5)}</g>
+      <g class="ov wet" fill="#5cc8ea"><path d="M-28 -34 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M26 -38 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M-60 -66 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M56 -70 q-7 10 0 13 q7 -3 0 -13Z"/></g>
+      <g class="head" transform="translate(0 -44.5) scale(.96)">
+        <path d="M-83 -232 C-88 -312 88 -312 83 -232 C84 -190 48 -160 0 -158 C-48 -160 -84 -190 -83 -232Z" fill="#ffece2"/>
+        ${mirror('<ellipse cx="-60" cy="-174" rx="13" ry="7" fill="#ff8fb3" opacity=".55"/><path d="M-64 -172 l3 -5 M-57 -172 l3 -5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>')}
+        <g class="eye e-open">${eye(-1)}${eye(1)}</g><g class="e-shut">${mirror(eyeShut)}</g>
+        <g class="brow-ok">${mirror('<path d="M-52 -254 Q-41 -260 -29 -256" stroke="#c98090" stroke-width="3.2" fill="none" stroke-linecap="round"/>')}</g>
+        <g class="brow-worry">${mirror('<path d="M-56 -252 Q-42 -254 -28 -262" stroke="#b06a7c" stroke-width="3.8" fill="none" stroke-linecap="round"/>')}</g>
+        <path d="M-1.5 -187 q1.5 1.8 3 0" stroke="#e59a90" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g class="m-happy"><g transform="translate(0 40) scale(1.2)"><path d="M-11 -187 Q0 -183 11 -187 Q8 -173 0 -173 Q-8 -173 -11 -187Z" fill="#cc3f74"/><ellipse cx="0" cy="-177" rx="5" ry="3" fill="#ff9fb6"/><path d="M-13 -188 q2 -1 3 1 M13 -188 q-2 -1 -3 1" stroke="#cc3f74" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></g>
+        <g class="m-wow"><g transform="translate(0 6) scale(1)"><ellipse cx="0" cy="-180" rx="6.5" ry="8.5" fill="#cc3f74"/><ellipse cx="0" cy="-176" rx="4" ry="3.4" fill="#ff9fb6"/></g></g>
+        <g class="m-worry"><g transform="translate(0 6) scale(1)"><path d="M-9 -179 Q-4.5 -185 0 -180 Q4.5 -175 9 -181" stroke="#b03d68" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>
+        <g class="ov paint"><circle cx="-62" cy="-177" r="7" fill="#5cc8ea"/><circle cx="60" cy="-179" r="5.5" fill="#ffcf4d"/></g>
+        <g class="ov mud"><circle cx="58" cy="-178" r="7" fill="#8a5a44"/><circle cx="68" cy="-186" r="3.5" fill="#8a5a44"/></g>
+        <g transform="translate(0 -2) scale(1.17 1.02)">${mirror('<path d="M-64 -264 C-88 -236 -80 -204 -92 -170 C-94 -160 -91 -152 -83 -148 C-75 -160 -72 -188 -73 -214 C-74 -236 -66 -252 -56 -264Z" fill="url(#gHair)"/><path d="M-78 -236 C-83 -212 -76 -196 -83 -168" fill="none" stroke="#ffe0dc" stroke-width="3" stroke-linecap="round" opacity=".7"/>')}
+        <path d="M-75 -222 C-92 -336 92 -336 75 -222 C73 -244 64 -260 48 -272 C42 -260 30 -251 16 -248 C20 -257 20 -266 17 -275 C6 -256 -18 -245 -46 -246 C-39 -252 -36 -259 -36 -266 C-54 -258 -69 -244 -75 -222Z" fill="url(#gHair)"/>
+        <path d="M-52 -284 Q-30 -302 2 -303 M20 -300 Q36 -296 48 -286" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+        <path d="M17 -275 C16 -286 12 -296 6 -304 M-36 -266 C-34 -280 -26 -292 -16 -300" fill="none" stroke="#a65f7b" stroke-width="2.4" stroke-linecap="round" opacity=".35"/></g>
+        <g transform="translate(0 -4)">${mirror(`<g transform="translate(-11 0)">${bow}</g>`)}</g>
+        <path d="M-37 -296 L-44 -320 L-27 -312 L-18 -334 L-6 -316 L0 -346 L6 -316 L18 -334 L27 -312 L44 -320 L37 -296 Q0 -309 -37 -296Z" fill="#ffd96a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M-33 -300 Q0 -312 33 -300" fill="none" stroke="#f5b23e" stroke-width="3"/>
+        ${heart(0, -345, 1.45, '#fff')}${heart(0, -345, 1.1, '#ff5f9b')}
+        <circle cx="-44" cy="-322" r="4" fill="#fff"/><circle cx="44" cy="-322" r="4" fill="#fff"/><circle cx="-18" cy="-336" r="4.5" fill="#fff"/><circle cx="18" cy="-336" r="4.5" fill="#fff"/>
+        <circle cx="-21" cy="-309" r="3.6" fill="#6fdcc8"/><circle cx="0" cy="-312" r="4.6" fill="#b18cf0"/><circle cx="21" cy="-309" r="3.6" fill="#6fdcc8"/>
+        ${gleam(34, -346, 11, '#fff6c9')}${gleam(-150, -280, 9)}${gleam(156, -210, 9)}</g>
+      <g class="arm arm-l"><path d="M-30 -180 Q-54 -160 -66 -122" stroke="#ffe3d6" stroke-width="11.5" fill="none" stroke-linecap="round"/>${hand(-68, -117, 1)}
+        <path d="M-70 -131 l11 4" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/>${sleeve}
+        <g class="ov paint"><circle cx="-71" cy="-115" r="7" fill="#5cc8ea"/><circle cx="-63" cy="-111" r="4.5" fill="#ffcf4d"/><circle cx="-62" cy="-131" r="4" fill="#ff7fa8"/></g>
+        <g class="ov mud"><path d="M-80 -118 q4 -13 14 -11 q11 4 7 14 q-5 9 -14 6 q-9 -2 -7 -9Z" fill="#8a5a44"/></g></g>
+      <g class="arm arm-r"><path d="M30 -180 Q54 -164 70 -136" stroke="#ffe3d6" stroke-width="11.5" fill="none" stroke-linecap="round"/>
+        <path d="M62 -122 L108 -164" stroke="#fff" stroke-width="5" stroke-linecap="round"/>${hand(72, -131, -1)}
         <g transform="scale(-1 1)">${sleeve}</g>
-        <g transform="translate(126 -146)"><path d="M-4 12 q-6 16 -14 22 M4 12 q2 16 10 24" stroke="#ff9cc4" stroke-width="4" fill="none" stroke-linecap="round"/><path d="${starPath(27, 5, .56)}" fill="#ffd34f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>${heart(0, 1, .95, '#ff5f9b')}</g>
-        <g class="ov paint"><circle cx="76" cy="-116" r="7" fill="#8fdc9d"/><circle cx="69" cy="-124" r="5" fill="#c79bff"/></g>
-        <g class="ov mud"><circle cx="74" cy="-117" r="10" fill="#8a5a44"/></g></g>
-      <path d="M-77 -238 C-80 -306 80 -306 77 -238 C77 -194 45 -163 0 -163 C-45 -163 -77 -194 -77 -238Z" fill="#ffeadf"/>
-      ${mirror('<ellipse cx="-56" cy="-195" rx="14" ry="9" fill="#ff8fb3" opacity=".55"/><path d="M-60 -193 l3 -5 M-53 -193 l3 -5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".9"/>')}
-      <g class="e-open">${mirror(eye)}</g><g class="e-shut">${mirror(eyeShut)}</g>
-      <g class="brow-worry">${mirror('<path d="M-46 -254 Q-35 -260 -22 -267" stroke="#9a5a66" stroke-width="4" fill="none" stroke-linecap="round"/>')}</g>
-      <path d="M-2 -203 q2 2 4 0" stroke="#e59a90" stroke-width="3" fill="none" stroke-linecap="round"/>
-      <g class="m-happy"><path d="M-12 -194 Q0 -197 12 -194 Q10 -176 0 -176 Q-10 -176 -12 -194Z" fill="#cc3f74"/><ellipse cx="0" cy="-181" rx="6" ry="3.6" fill="#ff9fb6"/></g>
-      <g class="m-wow"><ellipse cx="0" cy="-184" rx="8" ry="10" fill="#cc3f74"/><ellipse cx="0" cy="-179" rx="5" ry="4" fill="#ff9fb6"/></g>
-      <g class="m-worry"><path d="M-10 -184 Q-5 -191 0 -185 Q5 -179 10 -186" stroke="#b03d68" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
-      <g class="ov paint"><circle cx="-60" cy="-190" r="7" fill="#5cc8ea"/><circle cx="56" cy="-188" r="5" fill="#ffcf4d"/></g>
-      <g class="ov mud"><circle cx="54" cy="-190" r="7" fill="#8a5a44"/><circle cx="62" cy="-198" r="3.5" fill="#8a5a44"/></g>
-      <path d="M-80 -214 C-100 -340 100 -340 80 -214 C79 -240 71 -258 56 -270 C50 -258 40 -252 30 -250 C33 -260 32 -268 29 -275 C16 -256 -4 -249 -24 -249 C-18 -257 -16 -264 -16 -271 C-28 -256 -44 -250 -56 -250 C-70 -244 -77 -232 -80 -214Z" fill="url(#gHair)"/>
-      <path d="M-56 -280 Q-32 -304 4 -305 M22 -302 Q38 -298 50 -288" fill="none" stroke="#ffd3c4" stroke-width="7" stroke-linecap="round" opacity=".8"/>
-      ${mirror(bow)}
-      <path d="M-40 -296 L-47 -326 L-27 -314 L-18 -340 L0 -318 L18 -340 L27 -314 L47 -326 L40 -296 Q0 -309 -40 -296Z" fill="#ffd34f" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/>
-      ${heart(0, -331, 1.75, '#fff')}${heart(0, -331, 1.35, '#ff5f9b')}
-      <circle cx="-47" cy="-329" r="5" fill="#fff"/><circle cx="47" cy="-329" r="5" fill="#fff"/><circle cx="-18" cy="-343" r="5.5" fill="#fff"/><circle cx="18" cy="-343" r="5.5" fill="#fff"/>
-      <circle cx="-24" cy="-307" r="4.5" fill="#6fdcc8"/><circle cx="0" cy="-310" r="5" fill="#b18cf0"/><circle cx="24" cy="-307" r="4.5" fill="#6fdcc8"/>
-      ${gleam(34, -340, 11, '#fff6c9')}${gleam(-150, -270, 9)}${gleam(152, -210, 9)}
-      <g class="ov tag"><g class="tagw"><path d="M24 -164 l24 -10 l10 22 l-24 10Z" fill="#fff" stroke="#8b6aa8" stroke-width="3" stroke-linejoin="round"/><path d="M36 -160 l10 -4 M39 -152 l10 -4" stroke="#ff7fa8" stroke-width="3" stroke-linecap="round"/></g></g>
-      <g class="ov wet" fill="#5cc8ea"><path d="M-34 -30 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M30 -34 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M-60 -52 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M58 -56 q-7 10 0 13 q7 -3 0 -13Z"/></g>
-      </g></g>`;
+        <g transform="translate(116 -171)"><path d="M-4 12 q-6 16 -14 22 M4 12 q2 16 10 24" stroke="#ff9cc4" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="${starPath(24, 5, .56)}" fill="#ffd34f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>${heart(0, 1, .85, '#ff5f9b')}</g>
+        <g class="ov paint"><circle cx="75" cy="-129" r="6.5" fill="#8fdc9d"/><circle cx="67" cy="-136" r="4.5" fill="#c79bff"/></g>
+        <g class="ov mud"><circle cx="72" cy="-130" r="9" fill="#8a5a44"/></g></g>
+      <g class="ov tag"><g class="tagw"><path d="M20 -190 l24 -10 l10 22 l-24 10Z" fill="#fff" stroke="#8b6aa8" stroke-width="3" stroke-linejoin="round"/><path d="M32 -186 l10 -4 M35 -178 l10 -4" stroke="#ff7fa8" stroke-width="3" stroke-linecap="round"/></g></g>
+      </g></g></g>`;
   }
 
   function starPath(r, n = 5, k = .5) {
@@ -197,8 +206,9 @@ const Art = (() => {
     '<g><path d="M-40 26 L-44 -22 L-20 0 L0 -36 L20 0 L44 -22 L40 26Z" fill="#ffd34f" stroke="#ffb52e" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="10" r="7" fill="#ff5f9b"/><circle cx="-22" cy="12" r="5" fill="#6fdcc8"/><circle cx="22" cy="12" r="5" fill="#b18cf0"/></g>'];
 
   const defs = `<defs>
-    <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9707a"/><stop offset=".55" stop-color="#e59a9a"/><stop offset="1" stop-color="#ffb9d2"/></linearGradient>
-    <linearGradient id="gIris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3fa8"/><stop offset=".6" stop-color="#c46be0"/><stop offset="1" stop-color="#ffa8dc"/></linearGradient>
+    <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d98593"/><stop offset=".5" stop-color="#f3a9ae"/><stop offset="1" stop-color="#ffc9de"/></linearGradient>
+    <linearGradient id="gHairB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9707a"/><stop offset="1" stop-color="#cf8292"/></linearGradient>
+    <linearGradient id="gIris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a2f9e"/><stop offset=".55" stop-color="#d64fb4"/><stop offset="1" stop-color="#ff9ad6"/></linearGradient>
     <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdf5ea" stop-opacity=".95"/><stop offset="1" stop-color="#d9c6ff" stop-opacity=".85"/></linearGradient>
     <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d0f2"/><stop offset="1" stop-color="#a99bd3"/></linearGradient></defs>`;
 

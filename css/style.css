@@ -28,7 +28,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #parentNote{top:calc(88px + env(safe-area-inset-top));padding:12px 20px;border-radius:16px;background:var(--cream);font-size:16px;line-height:1.6}
 
 /* 등장인물 움직임 */
-.d1{fill:#ff7fb0}.d2{fill:#ffd3e6}.d3{fill:#ffa9cb}
+.d1{fill:#ff7fb0}.d2{fill:#ffd3e6}.d3{fill:#ffa9cb}.d4{fill:#fff}
+.arm{transition:transform .25s}
 .wear-lilac .d1{fill:#a97cf0}.wear-lilac .d2{fill:#e6d9ff}.wear-lilac .d3{fill:#c9aefa}
 .is-body,.pal-body,.cl-body,.dress{transform-box:fill-box}
 .is-body,.pal-body{transform-origin:50% 100%;animation:breathe 2.6s ease-in-out infinite}
@@ -37,9 +38,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 @keyframes flap{50%{transform:scaleX(.72) rotate(3deg)}}
 .tail{transform-origin:-66px -270px;animation:sway 2.6s ease-in-out infinite}
 @keyframes sway{50%{transform:rotate(5deg)}}
-.arm-l{transform-origin:-37px -146px}.arm-r{transform-origin:37px -146px;animation:wave 2.6s ease-in-out infinite}
+.arm-l{transform-origin:-28px -182px}.arm-r{transform-origin:28px -182px;animation:wave 2.6s ease-in-out infinite}
 @keyframes wave{50%{transform:rotate(-9deg)}}
-.eye{transform-origin:0 -223px;animation:blink 4.2s infinite}
+.eye{transform-origin:0 -211px;animation:blink 4.2s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 .mood-wow .m-wow{display:inline!important}.mood-wow .m-happy{display:none}.mood-wow .eye{animation:none;transform:scale(1.12)}
 .e-shut,.m-wow,.m-worry,.brow-worry,.ov{display:none}
@@ -47,12 +48,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .mood-joy .e-shut{display:inline}.mood-joy .e-open{display:none}
 .has-paint .paint,.has-mud .mud,.has-tag .tag,.has-wet .wet{display:inline}
 .m-happy,.m-worry{transform-origin:0 -187px}
-.tagw{transform-origin:24px -164px;animation:tickle .35s ease-in-out infinite alternate}
+.tagw{transform-origin:20px -190px;animation:tickle .35s ease-in-out infinite alternate}
 @keyframes tickle{to{transform:rotate(16deg)}}
 .dance .is-body,.dance .pal-body{animation:dance .8s ease-in-out infinite}
 @keyframes dance{0%,100%{transform:rotate(-5deg)}25%{transform:translateY(-16px)}50%{transform:rotate(5deg)}75%{transform:translateY(-16px)}}
 .dance .arm-l{animation:armup .8s ease-in-out infinite}
-@keyframes armup{0%,100%{transform:rotate(70deg)}50%{transform:rotate(105deg)}}
+@keyframes armup{0%,100%{transform:rotate(35deg)}50%{transform:rotate(72deg)}}
 .cl-body{transform-origin:50% 50%;animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-10px)}}
 .cl-smile{display:none}.calm .cl-smile{display:inline}.calm .cl-mouth,.calm .cl-brow{display:none}
@@ -78,14 +79,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .act-hop .arm-l{animation:armup .5s ease-in-out 3}
 .act-cheer .is-body{animation:cheer .75s ease-in-out 2}
 @keyframes cheer{0%,100%{transform:scale(1.12,.84)}45%{transform:translateY(-85px) rotate(-6deg) scale(.95,1.1)}60%{transform:translateY(-78px) rotate(6deg)}}
-.act-cheer .arm-l{animation:none;transform:rotate(105deg)}.act-cheer .arm-r{animation:none;transform:rotate(-62deg)}
+.act-cheer .arm-l{animation:none;transform:rotate(66deg)}.act-cheer .arm-r{animation:none;transform:rotate(-58deg)}
 .act-shy .is-body{animation:shy .22s ease-in-out infinite alternate}
 @keyframes shy{from{transform:rotate(-7deg) scale(.95,.88) translateX(-5px)}to{transform:rotate(-7deg) scale(.95,.88) translateX(5px)}}
-.act-shy .arm-l{animation:none;transform:rotate(-85deg)}.act-shy .arm-r{animation:none;transform:rotate(80deg)}
+.act-shy .arm-l{animation:none;transform:rotate(-52deg)}.act-shy .arm-r{animation:none;transform:rotate(62deg)}
 .act-no .is-body{animation:shakeno .42s ease-in-out 3}
 @keyframes shakeno{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg) translateX(-10px)}75%{transform:rotate(13deg) translateX(10px)}}
 .act-reach .is-body{animation:none;transform:rotate(13deg) scaleY(.94);transition:transform .35s}
-.act-reach .arm-r{animation:none;transform:rotate(32deg)}
+.act-reach .arm-r{animation:none;transform:rotate(12deg)}
 .act-puff .cl-body{animation:puff .5s ease-in-out 3}
 @keyframes puff{0%,100%{transform:scale(1)}40%{transform:scale(1.28,1.2) rotate(-5deg)}70%{transform:scale(.92,1.05) rotate(5deg)}}
 .act-bob .cl-body{animation:bob .8s ease-in-out 2}
