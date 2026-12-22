@@ -15,7 +15,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 #hud>*{pointer-events:auto;position:absolute;top:calc(12px + env(safe-area-inset-top))}
 .round{width:68px;height:68px;border-radius:50%;background:var(--cream);padding:8px;box-shadow:0 5px 0 rgba(67,38,77,.16);transition:transform .15s}
 .round:active{transform:translateY(4px)}
-#btnHome{left:calc(12px + env(safe-area-inset-left))}
+#btnHome,#btnBook{left:calc(12px + env(safe-area-inset-left))}
 #btnRest{right:calc(12px + env(safe-area-inset-right))}
 #btnParent{right:calc(12px + env(safe-area-inset-right));min-height:44px;padding:8px 18px;border-radius:22px;background:rgba(255,250,243,.88);font-size:15px}
 #btnStart,#btnBack{position:absolute;left:50%;bottom:max(5vh,20px);translate:-50% 0;width:112px;height:112px;border-radius:50%;background:var(--rose);box-shadow:0 8px 0 var(--deep),0 0 0 9px rgba(255,255,255,.65);animation:invite 1.7s ease-in-out infinite}
@@ -41,13 +41,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 @keyframes wave{50%{transform:rotate(-9deg)}}
 .eye{transform-origin:0 -223px;animation:blink 4.2s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
-.e-shut,.m-worry,.brow-worry,.ov{display:none}
+.mood-wow .m-wow{display:inline!important}.mood-wow .m-happy{display:none}.mood-wow .eye{animation:none;transform:scale(1.12)}
+.e-shut,.m-wow,.m-worry,.brow-worry,.ov{display:none}
 .mood-worry .m-worry,.mood-worry .brow-worry{display:inline}.mood-worry .m-happy,.mood-worry .brow-ok{display:none}
 .mood-joy .e-shut{display:inline}.mood-joy .e-open{display:none}
 .has-paint .paint,.has-mud .mud,.has-tag .tag,.has-wet .wet{display:inline}
 .m-happy,.m-worry{transform-origin:0 -187px}
-.iseo.talk .m-happy,.iseo.talk .m-worry{animation:talk .26s ease-in-out infinite alternate}
-@keyframes talk{from{transform:scaleY(.45)}to{transform:scaleY(1.15)}}
 .tagw{transform-origin:24px -164px;animation:tickle .35s ease-in-out infinite alternate}
 @keyframes tickle{to{transform:rotate(16deg)}}
 .dance .is-body,.dance .pal-body{animation:dance .8s ease-in-out infinite}
@@ -59,8 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .cl-smile{display:none}.calm .cl-smile{display:inline}.calm .cl-mouth,.calm .cl-brow{display:none}
 .shiver .cl-body{animation:shiver .16s linear infinite alternate}
 @keyframes shiver{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
-.cloud.talk .cl-mouth{animation:cltalk .22s ease-in-out infinite alternate}.cl-mouth{transform-origin:0 17px}
-@keyframes cltalk{to{transform:scale(1.7,.6)}}
+.cl-mouth{transform-origin:0 17px}
 .twinkle{transform-box:fill-box;transform-origin:center;animation:twinkle 4s ease-in-out infinite}
 @keyframes twinkle{50%{transform:scale(.3);opacity:.3}}
 .hand{animation:poke 1s ease-in-out infinite;pointer-events:none}
@@ -73,6 +71,32 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .win{fill:#b7a2d6}.win.on{fill:#ffd34f;stroke:#fff;stroke-width:2.5}
 .bfly path{fill:#fff;stroke:#8b6aa8;stroke-width:5;stroke-linejoin:round;transition:fill .3s}
 .nohit{pointer-events:none}
+
+/* 말 대신 하는 큰 몸짓 */
+.act-hop .is-body{animation:hop .5s ease-in-out 3}
+@keyframes hop{0%,100%{transform:scale(1.08,.9)}50%{transform:translateY(-44px) scale(.96,1.07)}}
+.act-hop .arm-l{animation:armup .5s ease-in-out 3}
+.act-cheer .is-body{animation:cheer .75s ease-in-out 2}
+@keyframes cheer{0%,100%{transform:scale(1.12,.84)}45%{transform:translateY(-85px) rotate(-6deg) scale(.95,1.1)}60%{transform:translateY(-78px) rotate(6deg)}}
+.act-cheer .arm-l{animation:none;transform:rotate(105deg)}.act-cheer .arm-r{animation:none;transform:rotate(-62deg)}
+.act-shy .is-body{animation:shy .22s ease-in-out infinite alternate}
+@keyframes shy{from{transform:rotate(-7deg) scale(.95,.88) translateX(-5px)}to{transform:rotate(-7deg) scale(.95,.88) translateX(5px)}}
+.act-shy .arm-l{animation:none;transform:rotate(-85deg)}.act-shy .arm-r{animation:none;transform:rotate(80deg)}
+.act-no .is-body{animation:shakeno .42s ease-in-out 3}
+@keyframes shakeno{0%,100%{transform:rotate(0)}25%{transform:rotate(-13deg) translateX(-10px)}75%{transform:rotate(13deg) translateX(10px)}}
+.act-reach .is-body{animation:none;transform:rotate(13deg) scaleY(.94);transition:transform .35s}
+.act-reach .arm-r{animation:none;transform:rotate(32deg)}
+.act-puff .cl-body{animation:puff .5s ease-in-out 3}
+@keyframes puff{0%,100%{transform:scale(1)}40%{transform:scale(1.28,1.2) rotate(-5deg)}70%{transform:scale(.92,1.05) rotate(5deg)}}
+.act-bob .cl-body{animation:bob .8s ease-in-out 2}
+@keyframes bob{0%,100%{transform:scale(1.1,.88)}50%{transform:translateY(-34px) scale(.95,1.08) rotate(8deg)}}
+.scrib{animation:shiver .14s linear infinite alternate}
+.flying{transform-box:fill-box;transform-origin:center;animation:flying .28s ease-in-out infinite alternate}
+@keyframes flying{from{transform:scaleX(1)}to{transform:scaleX(.45)}}
+.stamp{transform-box:fill-box;transform-origin:center;animation:stamp .35s cubic-bezier(.2,1.6,.5,1) both}
+@keyframes stamp{from{transform:scale(2.2);opacity:0}}
+.spin{transform-box:fill-box;transform-origin:center;animation:spin .9s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes spin{from{transform:rotate(-540deg)}}
 
 /* 숨 쉬기 */
 #rest{position:fixed;inset:0;background:radial-gradient(circle,#fff3dc,#a8dfbf);display:grid;place-items:center}
@@ -104,4 +128,4 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 .gate{min-height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px}
 @media(max-width:560px){#parent .say{grid-template-columns:1fr}.round{width:60px;height:60px}#btnStart{width:96px;height:96px}}
 @media(max-height:480px){#btnStart{width:84px;height:84px}#parentNote{top:10px;max-width:calc(100vw - 190px);font-size:14px;padding:8px 14px}}
-@media(prefers-reduced-motion:reduce){.wing,.tail,.arm-r,.twinkle,.is-body,.pal-body,.cl-body,.tagw,.shiver .cl-body{animation:none}}
+@media(prefers-reduced-motion:reduce){.wing,.tail,.arm-r,.twinkle,.is-body,.pal-body,.cl-body,.tagw,.scrib,.flying,.spin,.shiver .cl-body,[class*=act-] .is-body,[class*=act-] .cl-body{animation:none}}

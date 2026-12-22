@@ -1,4 +1,4 @@
-/* 효과음과 음악은 모두 그 자리에서 합성하고, 말소리는 미리 녹음한 파일(voice/)을 틉니다. 파일이 없을 때만 기기 음성을 씁니다. */
+/* 모든 소리는 그 자리에서 합성합니다. 사람 말소리는 쓰지 않습니다. */
 const Sound = (() => {
   let ac, out, musicBus, noiseBuf, timer, step = 0, nextT = 0, musicOn = true;
 
@@ -14,7 +14,6 @@ const Sound = (() => {
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
     nextT = ac.currentTime + .1;
-    Voice.preload();
     timer = setInterval(tick, 150);
   }
   function note(f, t = 0, dur = .5, vol = .14, type = 'sine', to, bus) {
@@ -48,6 +47,17 @@ const Sound = (() => {
     flush: () => { noise(0, 1.8, .22, 1100, 260, .7); },
     water: () => noise(0, 1.4, .12, 2200, 1700, .6),
     tumble: () => [0, .08, .17].forEach((t, i) => note(300 - i * 50, t, .1, .13, 'triangle')),
+    bubble: () => [0, .09, .2, .28, .4].forEach((t, i) => note(300 + (i * 137) % 260, t, .11, .1, 'sine', 700 + (i * 91) % 300)),
+    up: () => { note(392, 0, .45, .1, 'sine', 1180); bell(1568, .42, .06); },
+    down: () => note(620, 0, .5, .08, 'sine', 300),
+    heart: () => [0, .2, .75, .95].forEach((t, i) => note(i % 2 ? 165 : 200, t, .16, .16, 'triangle', 105)),
+    peek: () => { note(523, 0, .12, .1, 'triangle', 784); note(784, .16, .2, .1, 'triangle', 1047); },
+    rattle: () => [0, .1, .2, .34, .44].forEach(t => noise(t, .07, .1, 5200, 4200, 3)),
+    in: () => noise(0, 1.6, .06, 500, 1300, .8),
+    out: () => noise(0, 1.7, .07, 1200, 380, .8),
+    hey: () => [659, 784, 1047].forEach((f, i) => bell(f, i * .1, .08)),
+    yay: () => [523, 659, 784, 1047, 1319].forEach((f, i) => bell(f, i * .08, .08)),
+    unsure: () => [523, 494, 440].forEach((f, i) => note(f, i * .17, .22, .07, 'triangle')),
     grow: () => note(300, 0, .5, .08, 'sine', 460),
     fanfare: () => [[523, 0], [659, .13], [784, .26], [1047, .42], [784, .62], [1047, .76], [1319, .9]].forEach(([f, t]) => { bell(f, t, .13); note(f / 2, t, .3, .05, 'triangle'); })
   };
@@ -72,75 +82,29 @@ const Sound = (() => {
     init, get ac() { return ac; }, get out() { return out; }, play: n => fx[n] && fx[n](),
     tap: i => bell([523, 587, 659, 784, 880, 1047, 1175, 1319][i % 8], 0, .11),
     music(v) { musicOn = v; },
-    duck(v) { if (ac) musicBus.gain.setTargetAtTime(v ? .22 : .5, ac.currentTime, .15); },
     sleep(v) { if (ac) v ? ac.suspend() : ac.resume(); }
   };
 })();
 
-const Voice = (() => {
-  const syn = window.speechSynthesis;
-  let on = true, voice = null, any = false, cur = null;
-  function load() {
-    if (!syn) return;
-    const all = syn.getVoices(); any = all.length > 0;
-    const ko = all.filter(v => /^ko/i.test(v.lang));
-    const rank = v => (/natural|neural|premium|enhanced/i.test(v.name) ? 4 : 0) + (/google|yuna|유나|sunhi|선희|sora|소라/i.test(v.name) ? 2 : 0) + (/InJoon|인준|male|남성/i.test(v.name) ? -5 : 0);
-    voice = ko.sort((a, b) => rank(b) - rank(a))[0] || null;
-  }
-  if (syn) { load(); syn.addEventListener && syn.addEventListener('voiceschanged', load); }
-
-  const cast = { iseo: { pitch: 1.15, rate: 1 }, cloud: { pitch: .9, rate: .95 } };
-  /* 녹음 파일: 한 번 받은 것은 다시 받지 않음 */
-  const map = window.VOICE_MAP || {}, clips = {};
-  function clip(id) {
-    return clips[id] ||= fetch(`voice/${id}.mp3`).then(r => { if (!r.ok) throw Error(r.status); return r.arrayBuffer(); })
-      .then(b => new Promise((ok, no) => Sound.ac.decodeAudioData(b, ok, no))).catch(() => { delete clips[id]; return null; });
-  }
-  async function preload() { for (const id of Object.values(map)) await clip(id); }
-
-  function stop() { if (syn) syn.cancel(); if (cur) cur(); }
-
-  /* 말이 끝나면 끝나는 약속. 음성이 없거나 멈춰도 자막 시간만큼 지나면 반드시 진행됨 */
+/* 말 대신 몸짓: 표정에 맞는 큰 동작과 짧은 소리로 뜻을 전함. 글은 부모님이 자막을 켰을 때만 보임 */
+const Mime = (() => {
+  const all = ['act-hop', 'act-cheer', 'act-shy', 'act-puff', 'act-bob'];
+  let cur = null, caption = false;
+  function stop() { if (cur) cur(); }
   function say(text, who = 'iseo') {
     stop();
-    const cap = document.getElementById('caption');
-    cap.textContent = text; cap.dataset.who = who; cap.classList.add('show');
-    const el = document.querySelectorAll('#actors .' + who);
-    el.forEach(e => e.classList.add('talk'));
-    Sound.duck(true);
+    const cap = document.getElementById('caption'), els = [...document.querySelectorAll('#actors .' + who)];
+    const has = c => els.some(e => e.classList.contains(c));
+    const [act, snd] = who === 'cloud' ? (has('calm') ? ['act-bob', 'bubble'] : ['act-puff', 'heart'])
+      : has('mood-joy') ? ['act-cheer', 'yay'] : has('mood-worry') ? ['act-shy', 'unsure'] : ['act-hop', 'hey'];
+    els.forEach(e => { e.classList.remove(...all); void e.getBoundingClientRect(); e.classList.add(act); });
+    Sound.play(snd);
+    if (caption) { cap.textContent = text; cap.dataset.who = who; cap.classList.add('show'); }
     return new Promise(res => {
-      let t, src, ended = false;
-      const fin = () => {
-        if (ended) return; ended = true; clearTimeout(t); if (src) { src.onended = null; try { src.stop(); } catch { /* 이미 끝남 */ } } if (cur === fin) cur = null;
-        el.forEach(e => e.classList.remove('talk')); cap.classList.remove('show'); Sound.duck(false); res();
-      };
+      const fin = () => { if (cur !== fin) return; cur = null; clearTimeout(t); els.forEach(e => e.classList.remove(act)); cap.classList.remove('show'); res(); };
+      const t = setTimeout(fin, caption ? Math.max(1600, 700 + text.length * 90) : 1600);
       cur = fin;
-      const readMs = 900 + text.length * 120;
-      const id = map[who + '|' + text];
-      if (on && id && Sound.ac) {
-        t = setTimeout(fin, readMs + 6000);
-        clip(id).then(buf => {
-          if (ended) return;
-          clearTimeout(t);
-          if (!buf) return speak();
-          src = Sound.ac.createBufferSource(); src.buffer = buf; src.connect(Sound.out); src.onended = fin; src.start();
-          t = setTimeout(fin, buf.duration * 1000 + 1500);
-        });
-        return;
-      }
-      speak();
-      function speak() {
-      if (!on || !syn || (any && !voice)) { t = setTimeout(fin, readMs); return; }
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'ko-KR'; if (voice) u.voice = voice;
-      u.pitch = cast[who].pitch; u.rate = cast[who].rate;
-      u.onend = fin;
-      u.onerror = () => { if (!ended) { clearTimeout(t); t = setTimeout(fin, readMs); } };
-      t = setTimeout(fin, 3500 + text.length * 260);
-      Voice._keep = u; // 일부 브라우저가 재생 중에 지워 버리는 문제 방지
-      syn.speak(u);
-      }
     });
   }
-  return { say, stop, preload, set(v) { on = v; if (!v) stop(); }, status: () => { load(); return voice ? voice.name : null; } };
+  return { say, stop, set(v) { caption = v; if (!v) document.getElementById('caption').classList.remove('show'); } };
 })();

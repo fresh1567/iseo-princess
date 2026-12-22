@@ -1,9 +1,9 @@
 const Parent = (() => {
   const el = $('parent'), size = ['', '작음', '중간', '큼'];
-  function close() { Voice.stop(); el.hidden = true; el.innerHTML = ''; scene(map); }
+  function close() { Mime.stop(); el.hidden = true; el.innerHTML = ''; scene(map); }
 
   function open() {
-    Voice.stop(); setPaused(true); el.hidden = false;
+    Mime.stop(); setPaused(true); el.hidden = false;
     const a = 3 + Math.floor(Math.random() * 6), b = 4 + Math.floor(Math.random() * 5), ans = a * b;
     const opts = [ans, ans + a, ans - b].sort(() => Math.random() - .5);
     el.innerHTML = `<div class="gate"><h1>부모님 공간</h1><p>${a} × ${b} = ?</p><div class="row">${opts.map(o => `<button class="btn" data-v="${o}">${o}</button>`).join('')}</div><button class="btn" data-x>놀이로 돌아가기</button></div>`;
@@ -33,6 +33,7 @@ const Parent = (() => {
 
     <h2>이렇게 써 주세요</h2>
     <p>하루에 놀이 한두 개, 10분 정도로 짧게 해 주세요. 옆에 앉아 함께 하고, 새 놀이로 빨리 넘어가기보다 같은 놀이를 여러 날 되풀이하세요. 놀이가 끝나면 나오는 생활 연습을 그날 한 번 해 보세요. 화면 밖에서 해 보는 것이 가장 중요합니다.</p>
+    <p>놀이에는 말소리가 없습니다. 이서의 몸짓과 표정을 보며 “지금 어떤 마음일까?” 하고 짧게 물어봐 주세요. 무슨 장면인지 궁금하면 아래 설정에서 부모님용 자막을 켤 수 있습니다.</p>
     <p>구름 크기에는 정답이 없습니다. 연습 뒤에 구름이 그대로거나 더 커도 실패가 아닙니다. 아이가 싫다고 하면 멈추고, 다음에는 더 쉬운 단계로 내려가세요.</p>
 
     <h2>아이에게 건네는 말</h2>
@@ -45,15 +46,18 @@ const Parent = (() => {
     <p>지금 단계가 심심해질 때쯤 다음 단계로 올라가세요.</p>
     ${Object.entries(ladder).map(([id, s]) => `<details><summary>${name(id)}</summary><ol>${s.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}
 
+    <h2>스티커</h2>
+    <p>놀이를 마치면 한 장씩, 모두 12장을 모읍니다. 구름이 작아졌는지와 상관없이 해 본 것만으로 받습니다. 지금 <strong>${d.stickers.length}장</strong> 모았습니다.</p>
+
     <h2>기록</h2>
     ${d.log.length ? `<div class="scroll"><table><thead><tr><th>날짜</th><th>놀이</th><th>하기 전 구름</th><th>하고 나서</th></tr></thead><tbody>${d.log.slice(-20).reverse().map(l => `<tr><td>${new Date(l.t).toLocaleDateString('ko-KR', { month: 'numeric', day: 'numeric' })}</td><td>${name(l.id)}</td><td>${size[l.b] || '–'}</td><td>${size[l.a] || '–'}</td></tr>`).join('')}</tbody></table></div><p>생활 연습을 한 횟수: ${Object.values(d.real).reduce((a, b) => a + b, 0)}번. 놀이 기록은 최근 20개까지 보입니다.</p>` : '<p>아직 기록이 없습니다. 첫 놀이를 마치면 여기에 구름 크기가 남습니다.</p>'}
     <p>기록은 이 기기의 브라우저에만 저장되고 어디로도 보내지 않습니다. 브라우저 데이터를 지우면 함께 사라집니다.</p>
 
     <h2>설정</h2>
-    <label><input type="checkbox" data-s="voice" ${d.voice ? 'checked' : ''}>말소리</label>
+    <label><input type="checkbox" data-s="caption" ${d.caption ? 'checked' : ''}>부모님용 자막 보기</label>
     <label><input type="checkbox" data-s="music" ${d.music ? 'checked' : ''}>배경 음악</label>
     <label><input type="checkbox" data-s="openAll" ${d.openAll ? 'checked' : ''}>모든 놀이 열어 두기</label>
-    <div class="row"><button class="btn" data-t>목소리 들어 보기</button><button class="btn" data-r>기록 지우고 처음부터</button></div>
+    <div class="row"><button class="btn" data-t>소리 들어 보기</button><button class="btn" data-r>기록 지우고 처음부터</button></div>
     <p data-m role="status"></p>
 
     <h2>전문가와 상의할 때</h2>
@@ -63,10 +67,10 @@ const Parent = (() => {
     el.scrollTop = 0;
     el.querySelectorAll('[data-x]').forEach(b => b.onclick = close);
     const msg = el.querySelector('[data-m]');
-    el.querySelectorAll('[data-s]').forEach(c => c.onchange = () => { d[c.dataset.s] = c.checked; Store.save(); Voice.set(d.voice); Sound.music(d.music); });
+    el.querySelectorAll('[data-s]').forEach(c => c.onchange = () => { d[c.dataset.s] = c.checked; Store.save(); Mime.set(d.caption); Sound.music(d.music); });
     el.querySelector('[data-t]').onclick = () => {
-      Sound.init(); Voice.say('안녕! 나는 요정 공주 이서야.');
-      msg.textContent = d.voice ? '소리가 안 들리면 기기의 무음 모드를 끄고 음량을 올려 주세요. 목소리는 AI로 만들었습니다.' : '말소리가 꺼져 있습니다. 위에서 켜 주세요.';
+      Sound.init(); Sound.play('fanfare');
+      msg.textContent = '소리가 안 들리면 기기의 무음 모드를 끄고 음량을 올려 주세요.';
     };
     let armed = false;
     el.querySelector('[data-r]').onclick = e => {

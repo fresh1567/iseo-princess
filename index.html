@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <main id="game">
@@ -24,6 +24,8 @@
   <nav id="hud">
     <button id="btnHome" class="round" aria-label="지도로 가기" hidden>
       <svg viewBox="-40 -40 80 80"><path d="M-30 0 L0 -28 L30 0" fill="none" stroke="#ff7fa8" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M-20 0 V26 H20 V0 L0 -18Z" fill="#ffc4d4"/><rect x="-7" y="6" width="14" height="20" rx="6" fill="#ff7fa8"/></svg></button>
+    <button id="btnBook" class="round" aria-label="스티커 책" hidden>
+      <svg viewBox="-40 -40 80 80"><path d="M0 -22 C-10 -32 -26 -32 -34 -27 V24 C-26 19 -10 19 0 28 C10 19 26 19 34 24 V-27 C26 -32 10 -32 0 -22Z" fill="#b18cf0" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M0 -20 V26" stroke="#fff" stroke-width="4"/><path d="M17 -16 l4 9 9 1 -7 6 2 9 -8 -5 -8 5 2 -9 -7 -6 9 -1Z" fill="#ffd34f"/></svg></button>
     <button id="btnRest" class="round" aria-label="쉬면서 숨 쉬기" hidden>
       <svg viewBox="-40 -40 80 80" id="restIcon"></svg></button>
     <button id="btnParent" hidden>부모님</button>
@@ -42,12 +44,11 @@
 <section id="parent" hidden aria-label="부모님 공간"></section>
 
 <noscript>이 놀이는 자바스크립트를 켜야 움직여요.</noscript>
-<script src="js/art.js"></script>
-<script src="voice/map.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/core.js"></script>
-<script src="js/missions.js"></script>
-<script src="js/parent.js"></script>
-<script src="js/main.js"></script>
+<script src="js/art.js?v=2"></script>
+<script src="js/audio.js?v=2"></script>
+<script src="js/core.js?v=2"></script>
+<script src="js/missions.js?v=2"></script>
+<script src="js/parent.js?v=2"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>

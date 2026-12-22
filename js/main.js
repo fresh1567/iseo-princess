@@ -17,7 +17,7 @@ async function title() {
 
 async function map() {
   skippable = false;
-  $('btnHome').hidden = $('btnRest').hidden = true; $('btnParent').hidden = false;
+  $('btnHome').hidden = $('btnRest').hidden = true; $('btnParent').hidden = $('btnBook').hidden = false;
   $('bg').innerHTML = Art.bg('garden');
   const all = MISSIONS.every(m => Store.d.done[m.id]);
   add('props', `<g fill="none" stroke="#fff6df" stroke-width="26" stroke-linecap="round">${[100, 300, 500, 700].map(x => `<path d="M400 712 Q${x} 712 ${x} 600 V440 Q${x} 345 400 330"/>`).join('')}</g>`);
@@ -31,7 +31,7 @@ async function map() {
       ${Array.from({ length: n }, (_, i) => `<g transform="translate(${(i - (n - 1) / 2) * 32} 56)"><path d="${Art.starPath(18)}" fill="#ffd34f" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>`).join('')}</g>`, x, y);
     onTap(g, m.title + (open ? '' : ' (아직 잠자는 꽃봉오리)'), () => {
       if (open) { Sound.play('chime'); scene(() => runMission(m)); }
-      else { Sound.play('boing'); wobble(g); Voice.say(Store.d.done.hello ? '여기는 아직 꽃봉오리야. 바로 아래 놀이를 먼저 해 볼까?' : '여기는 아직 꽃봉오리야. 콩닥구름을 먼저 만나 보자!'); }
+      else { Sound.play('boing'); wobble(g); Mime.say(Store.d.done.hello ? '여기는 아직 꽃봉오리야. 바로 아래 놀이를 먼저 해 볼까?' : '여기는 아직 꽃봉오리야. 콩닥구름을 먼저 만나 보자!'); }
     });
   }
   iseo = new Actor(Art.iseo(), 245, 795, .42); iseo.el.classList.add('nohit');
@@ -43,7 +43,7 @@ async function map() {
 }
 
 async function party() {
-  $('btnHome').hidden = false; $('btnRest').hidden = $('btnParent').hidden = true;
+  $('btnHome').hidden = false; $('btnRest').hidden = $('btnParent').hidden = $('btnBook').hidden = true;
   $('bg').innerHTML = Art.bg('night'); add('props', Art.castle(Array(9).fill(true)), 400, 560, 1.65);
   iseo = new Actor(Art.iseo(), 400, 740, 1); iseo.mood('joy').cls('dance');
   [['bunny', 100], ['cat', 225], ['bear', 575], ['chick', 700]].forEach(([k, x]) => new Actor(Art.pal(k), x, 745, .95).cls('dance'));
@@ -61,7 +61,7 @@ async function party() {
 let resting = 0;
 async function rest() {
   const my = ++resting, svg = $('restFlower');
-  setPaused(true); Voice.stop(); $('rest').hidden = false; $('btnBack').focus({ preventScroll: true });
+  setPaused(true); Mime.stop(); $('rest').hidden = false; $('btnBack').focus({ preventScroll: true });
   svg.innerHTML = `<g id="rf" transform="scale(.55)">${Art.flower('#ff9db4', 4)}</g>`;
   const f = $('rf');
   const grow = (a, b, ms) => new Promise(done => {
@@ -72,15 +72,14 @@ async function rest() {
       k < 1 && my === resting ? requestAnimationFrame(s) : done();
     })(t0);
   });
-  await Voice.say('쉬어도 괜찮아. 꽃이랑 같이 숨 쉬자.');
   for (let i = 0; my === resting; i++) {
-    if (i < 3) Voice.say('코로 들이마시고');
+    Sound.play('in');
     await grow(.55, 1.2, 3600); if (my !== resting) return;
-    if (i < 3) Voice.say('입으로 후우');
+    Sound.play('out');
     await grow(1.2, .55, 4400);
   }
 }
-function endRest() { resting++; Voice.stop(); $('rest').hidden = true; setPaused(false); }
+function endRest() { resting++; Mime.stop(); $('rest').hidden = true; setPaused(false); }
 
 $('defs').innerHTML = Art.defs;
 $('restIcon').innerHTML = Art.flower('#ff9db4', 1);
@@ -88,14 +87,15 @@ $('btnStart').onclick = () => {
   Sound.init(); Sound.play('sparkle'); $('btnStart').hidden = true;
   scene(() => Store.d.done.hello ? map() : runMission(MISSIONS[0])); // 처음이면 지도 없이 바로 놀이로
 };
-$('world').addEventListener('pointerdown', () => { if (skippable && !paused) Voice.stop(); });
+$('world').addEventListener('pointerdown', () => { if (skippable && !paused) Mime.stop(); });
 $('btnHome').onclick = () => { Sound.play('pop'); scene(map); };
+$('btnBook').onclick = () => { Sound.init(); Sound.play('pop'); scene(book); };
 $('btnRest').onclick = rest;
 $('btnBack').onclick = endRest;
 $('btnParent').onclick = () => Parent.open();
 addEventListener('pointerup', () => Sound.init()); // 터치 기기는 손을 뗄 때 소리가 풀림
-Voice.set(Store.d.voice); Sound.music(Store.d.music);
+Mime.set(Store.d.caption); Sound.music(Store.d.music);
 addEventListener('unhandledrejection', e => { if (e.reason instanceof Stop) e.preventDefault(); });
-document.addEventListener('visibilitychange', () => { Sound.sleep(document.hidden); if (document.hidden) Voice.stop(); });
+document.addEventListener('visibilitychange', () => { Sound.sleep(document.hidden); if (document.hidden) Mime.stop(); });
 document.addEventListener('contextmenu', e => { if (e.target.closest('#game')) e.preventDefault(); });
 scene(title);

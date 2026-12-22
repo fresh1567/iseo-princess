@@ -56,6 +56,7 @@ const Art = (() => {
       <g class="brow-worry">${mirror('<path d="M-46 -254 Q-35 -260 -22 -267" stroke="#9a5a66" stroke-width="4" fill="none" stroke-linecap="round"/>')}</g>
       <path d="M-2 -203 q2 2 4 0" stroke="#e59a90" stroke-width="3" fill="none" stroke-linecap="round"/>
       <g class="m-happy"><path d="M-12 -194 Q0 -197 12 -194 Q10 -176 0 -176 Q-10 -176 -12 -194Z" fill="#cc3f74"/><ellipse cx="0" cy="-181" rx="6" ry="3.6" fill="#ff9fb6"/></g>
+      <g class="m-wow"><ellipse cx="0" cy="-184" rx="8" ry="10" fill="#cc3f74"/><ellipse cx="0" cy="-179" rx="5" ry="4" fill="#ff9fb6"/></g>
       <g class="m-worry"><path d="M-10 -184 Q-5 -191 0 -185 Q5 -179 10 -186" stroke="#b03d68" stroke-width="4.5" fill="none" stroke-linecap="round"/></g>
       <g class="ov paint"><circle cx="-60" cy="-190" r="7" fill="#5cc8ea"/><circle cx="56" cy="-188" r="5" fill="#ffcf4d"/></g>
       <g class="ov mud"><circle cx="54" cy="-190" r="7" fill="#8a5a44"/><circle cx="62" cy="-198" r="3.5" fill="#8a5a44"/></g>
@@ -175,11 +176,31 @@ const Art = (() => {
 
   const hand = `<g class="hand"><path d="M-7 4 C-8 -8 8 -8 8 4 L9 28 C20 24 34 30 34 42 C34 64 26 78 8 78 C-8 78 -14 68 -26 50 C-32 40 -22 34 -14 42 L-7 48Z" fill="#fff" stroke="#8b6aa8" stroke-width="4.5" stroke-linejoin="round"/></g>`;
 
+  /* 말 대신 보여 주는 그림들 */
+  const scrib = '<path class="scrib" d="M-52 -40 q22 -26 34 0 t34 0 t34 -4 M-56 44 q20 -24 32 0 t32 0 t40 -6" fill="none" stroke="#8b7cc8" stroke-width="7" stroke-linecap="round"/>';
+  const palm = (c, s = 1) => `<g transform="scale(${s})"><ellipse cy="16" rx="23" ry="21" fill="${c}"/><path d="M-17 4 L-23 -20 M-6 -2 L-8 -32 M6 -2 L9 -31 M17 4 L24 -18 M-19 22 L-38 6" stroke="${c}" stroke-width="12" stroke-linecap="round"/></g>`;
+  const bfly = (cols, s = 1) => `<g transform="scale(${s})" stroke="#8b6aa8" stroke-width="3">${mirror(`<path d="M-3 -6 C-14 -40 -48 -36 -42 -12 C-38 0 -14 2 -3 -4Z" fill="${cols[0]}"/><path d="M-3 0 C-20 0 -36 10 -28 24 C-20 34 -6 18 -3 6Z" fill="${cols[1]}"/>`)}<ellipse rx="4" ry="16" fill="#8b6aa8"/></g>`;
+  const heart = (s, c = '#ff5f9b') => `<path transform="scale(${s})" d="M0 9 C-16 -2 -8 -13 0 -5 C8 -13 16 -2 0 9Z" fill="${c}"/>`;
+  const fixes = {
+    towel: '<g><path d="M-40 -34 H40 V30 q-10 8 -20 0 t-20 0 t-20 0 t-20 0Z" fill="#fff" stroke="#8fd9ef" stroke-width="5" stroke-linejoin="round"/><path d="M-40 -16 H40 M-40 10 H40" stroke="#8fd9ef" stroke-width="7"/></g>',
+    soap: `<g transform="scale(1.25)">${icons.wash}</g>`,
+    dress: '<g><path d="M-14 -34 Q0 -26 14 -34 L17 -6 C28 6 34 20 34 32 Q17 40 0 32 Q-17 40 -34 32 C-34 20 -28 6 -17 -6Z" fill="#ff7fb0" stroke="#fff" stroke-width="4"/><path d="M-17 -6 Q0 2 17 -6" stroke="#ffe27a" stroke-width="6" fill="none"/></g>',
+    neat: '<g stroke="#fff" stroke-width="3"><rect x="-16" y="6" width="32" height="32" rx="5" fill="#ff7fa8"/><rect x="-16" y="-27" width="32" height="32" rx="5" fill="#ffcf4d"/><rect x="-16" y="-60" width="32" height="32" rx="5" fill="#5cc8ea"/></g>',
+    cup: '<g transform="scale(1.4)"><path d="M19 -14 q24 0 18 18 q-4 12 -21 12" fill="none" stroke="#ff7fa8" stroke-width="8"/><path d="M-26 -26 H20 L14 28 H-20Z" fill="#ff7fa8" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></g>'
+  };
+  const pot = c => `<g><path d="M-72 -76 q72 -104 144 0" fill="none" stroke="#a9b8d6" stroke-width="8"/><path d="M-78 -80 L-64 0 Q0 22 64 0 L78 -80Z" fill="#fff" stroke="#c5b5dc" stroke-width="5"/><path d="M-50 -34 q50 18 100 0" fill="none" stroke="${c}" stroke-width="16" stroke-linecap="round"/><ellipse cy="-80" rx="78" ry="24" fill="${c}" stroke="#fff" stroke-width="6"/><ellipse cx="-24" cy="-86" rx="24" ry="6" fill="#fff" opacity=".6"/></g>`;
+  const palSt = k => `<g transform="translate(0 32) scale(.56)">${pal(k)}</g>`;
+  /* 모으는 스티커 12장 */
+  const stickers = [palSt('bunny'), bfly(['#ff9db4', '#ffcf4d'], .95), `<path d="${starPath(42)}" fill="#ffd34f" stroke="#ffb52e" stroke-width="3" stroke-linejoin="round"/>`,
+    palSt('chick'), `<g fill="none" stroke-width="9">${['#ff7fa8', '#ffb04d', '#ffdf5a', '#7fd6a0', '#6cc4f0'].map((c, i) => `<path d="M${-42 + i * 8} 22 a${42 - i * 8} ${42 - i * 8} 0 0 1 ${84 - i * 16} 0" stroke="${c}"/>`).join('')}</g>`, flower('#ff7fa8', 1.35),
+    palSt('cat'), heart(3.6), icons.mud, palSt('bear'), `<g transform="translate(0 4) scale(.34)">${cloud().replace('class="cloud"', 'class="cloud calm"')}</g>`,
+    '<g><path d="M-40 26 L-44 -22 L-20 0 L0 -36 L20 0 L44 -22 L40 26Z" fill="#ffd34f" stroke="#ffb52e" stroke-width="3" stroke-linejoin="round"/><circle cx="0" cy="10" r="7" fill="#ff5f9b"/><circle cx="-22" cy="12" r="5" fill="#6fdcc8"/><circle cx="22" cy="12" r="5" fill="#b18cf0"/></g>'];
+
   const defs = `<defs>
     <linearGradient id="gHair" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9707a"/><stop offset=".55" stop-color="#e59a9a"/><stop offset="1" stop-color="#ffb9d2"/></linearGradient>
     <linearGradient id="gIris" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3fa8"/><stop offset=".6" stop-color="#c46be0"/><stop offset="1" stop-color="#ffa8dc"/></linearGradient>
     <linearGradient id="gWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cdf5ea" stop-opacity=".95"/><stop offset="1" stop-color="#d9c6ff" stop-opacity=".85"/></linearGradient>
     <linearGradient id="gCloud" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9d0f2"/><stop offset="1" stop-color="#a99bd3"/></linearGradient></defs>`;
 
-  return { iseo, cloud, pal, flower, bg, castle, windows, icons, hand, defs, starPath, mirror };
+  return { iseo, cloud, pal, flower, bg, castle, windows, icons, hand, defs, starPath, mirror, scrib, palm, heart, fixes, pot, stickers };
 })();

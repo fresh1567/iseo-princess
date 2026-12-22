@@ -5,18 +5,18 @@ class Stop extends Error {}
 let token = 0, paused = null, unpause = null;
 
 const Store = (() => {
-  const key = 'iseo.v1', base = { done: {}, real: {}, log: [], voice: true, music: true, openAll: false, party: false };
+  const key = 'iseo.v1', base = { done: {}, real: {}, log: [], caption: false, music: true, openAll: false, party: false, stickers: [] };
   let d;
   try { d = { ...base, ...JSON.parse(localStorage.getItem(key) || '{}') }; } catch { d = { ...base }; }
   return {
     get d() { return d; },
     save() { try { localStorage.setItem(key, JSON.stringify(d)); } catch { /* 저장이 막혀 있어도 놀이는 계속됨 */ } },
-    reset() { d = { ...d, done: {}, real: {}, log: [], party: false }; this.save(); }
+    reset() { d = { ...d, done: {}, real: {}, log: [], party: false, stickers: [] }; this.save(); }
   };
 })();
 
 function scene(fn) {
-  token++; Voice.stop(); setPaused(false);
+  token++; Mime.stop(); setPaused(false);
   for (const l of ['bg', 'props', 'actors', 'fx']) $(l).innerHTML = '';
   $('parentNote').hidden = true;
   fn().catch(e => { if (!(e instanceof Stop)) throw e; });
@@ -32,7 +32,7 @@ async function live(p) {
   return v;
 }
 const wait = ms => tween(ms, () => {});
-const say = (t, who) => live(Voice.say(t, who));
+const say = (t, who) => live(Mime.say(t, who));
 
 function tween(ms, fn) {
   const my = token;
@@ -61,7 +61,7 @@ class Actor {
     const a = [this.x, this.y, this.s];
     return tween(ms, (e, k) => this.put(a[0] + (x - a[0]) * e, a[1] + (y - a[1]) * e - Math.sin(k * Math.PI) * arc, a[2] + (s - a[2]) * e));
   }
-  mood(m) { this.top.classList.remove('mood-happy', 'mood-worry', 'mood-joy'); this.top.classList.add('mood-' + m); return this; }
+  mood(m) { this.top.classList.remove('mood-happy', 'mood-worry', 'mood-joy', 'mood-wow'); this.top.classList.add('mood-' + m); return this; }
   cls(c, v = true) { this.top.classList.toggle(c, v); return this; }
 }
 
@@ -82,16 +82,16 @@ let handEl;
 function hint(x, y) { unhint(); handEl = add('fx', Art.hand, x, y, .9); handEl.classList.add('nohit'); }
 function unhint() { if (handEl) handEl.remove(); handEl = null; }
 
-/* 아이가 할 일을 마칠 때까지 기다림. 한동안 가만히 있으면 말로 다시 알려 줌 */
+/* 아이가 할 일을 마칠 때까지 기다림. 한동안 가만히 있으면 몸짓과 손가락으로 다시 알려 줌 */
 async function until(setup, prompt) {
   let last = performance.now(); const my = token;
   const touch = () => last = performance.now();
   addEventListener('pointerdown', touch);
-  if (prompt) Voice.say(prompt);
+  if (prompt) Mime.say(prompt);
   const iv = setInterval(() => {
     if (my !== token) { clearInterval(iv); return; }
     if (paused || document.hidden) { last = performance.now() - 11000; return; }
-    if (prompt && performance.now() - last > 13000) { touch(); Voice.say(prompt); }
+    if (prompt && performance.now() - last > 13000) { touch(); Mime.say(prompt); if (handEl) wobble(handEl); }
   }, 1000);
   try { return await live(new Promise(setup)); }
   finally { clearInterval(iv); removeEventListener('pointerdown', touch); if (my === token) unhint(); }
@@ -111,4 +111,26 @@ function drops(x, y, color, n = 10) {
     const vx = (Math.random() - .5) * 230, vy = 70 + Math.random() * 130;
     tween(650, (e, k) => g.setAttribute('transform', `translate(${x + vx * k} ${y - vy * 4 * k * (1 - k) + 30 * k}) scale(${1 - k * .6})`)).then(() => g.remove(), () => {});
   }
+}
+
+/* 큰 몸짓 하나 */
+async function act(a, name, ms = 1300, snd) {
+  if (snd) Sound.play(snd);
+  a.top.classList.remove(name); void a.top.getBoundingClientRect(); a.top.classList.add(name);
+  await wait(ms); a.top.classList.remove(name);
+}
+/* 생각 풍선: 걱정이나 하고 싶은 일을 그림으로 보여 줌 */
+function think(x, y, inner, s = 1) {
+  const g = add('fx', `<g class="bloom"><circle cx="-84" cy="-66" r="10" fill="#fffaf3"/><circle cx="-66" cy="-48" r="16" fill="#fffaf3"/><circle r="82" fill="#fffaf3"/>${inner}</g>`, x, y, s);
+  g.classList.add('nohit'); return g;
+}
+/* 까꿍: 친구가 옆에서 폴짝 나왔다가 돌아감. 한 번에 한 명만 */
+let peekBusy = 0, peekN = 0;
+async function peek() {
+  if (peekBusy === token) return;
+  peekBusy = token;
+  const a = new Actor(Art.pal(['bunny', 'chick', 'cat', 'bear'][peekN++ % 4]), 960, 785, 1.05, 'fx'); a.el.classList.add('nohit');
+  await a.to(735, 785, 1.05, 520, 80); Sound.play('peek'); a.cls('dance');
+  await wait(1300); a.cls('dance', false); await a.to(980, 785, 1.05, 520, 80);
+  a.el.remove(); peekBusy = 0;
 }
