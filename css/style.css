@@ -40,7 +40,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}
 @keyframes sway{50%{transform:rotate(5deg)}}
 .arm-l{transform-origin:-28px -182px}.arm-r{transform-origin:28px -182px;animation:wave 2.6s ease-in-out infinite}
 @keyframes wave{50%{transform:rotate(-9deg)}}
-.eye{transform-origin:0 -211px;animation:blink 4.2s infinite}
+.eye{transform-origin:0 -202px;animation:blink 4.2s infinite}
 @keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
 .mood-wow .m-wow{display:inline!important}.mood-wow .m-happy{display:none}.mood-wow .eye{animation:none;transform:scale(1.12)}
 .e-shut,.m-wow,.m-worry,.brow-worry,.ov{display:none}

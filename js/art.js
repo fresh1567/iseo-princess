@@ -20,12 +20,10 @@ const Art = (() => {
       <path d="M-15 -30 V-14" stroke="#fff" stroke-width="14.5" stroke-linecap="round"/><path d="M-24 -33 q4.5 5 9 0 q4.5 5 9 0" fill="none" stroke="#ffb3d1" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M-33 -3 C-34 -17 -24 -17 -19 -14 C-12 -19 -4 -14 -4 -3 Q-18 1 -33 -3Z" fill="#ff7fb0"/>${heart(-19, -11, .55, '#fff')}`;
     /* 눈: 빛이 두 눈 모두 같은 쪽에서 들어오게 */
-    const eye = s => `<g transform="translate(${s * 39} -212) scale(1.12)"><ellipse rx="27" ry="30" fill="#fff" stroke="#c77aa8" stroke-width="1.6"/>
-      <ellipse cx="${-s * 1.5}" cy="2" rx="21.5" ry="26" fill="url(#gIris)"/><ellipse cx="${-s * 1.5}" cy="0" rx="11.5" ry="14.5" fill="#43184f"/>
-      <path d="M-15 15 Q0 30 13 15 Q9 26 -1 27 Q-11 26 -15 15Z" fill="#ffe0f6" opacity=".9"/>
-      <circle cx="-8" cy="-10" r="9.5" fill="#fff"/><circle cx="8" cy="10" r="5" fill="#fff"/><circle cx="-10" cy="10" r="2.4" fill="#fff" opacity=".9"/><path transform="translate(8 -9)" d="${starPath(5, 4, .35)}" fill="#fff"/>
-      <path d="M${-s * 25} -12 C${-s * 18} -37 ${s * 17} -39 ${s * 27} -9 L${s * 36} -17 M${s * 20} -23 L${s * 28} -32 M${s * 27.5} -4 L${s * 36} -5" fill="none" stroke="#5b2456" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
-    const eyeShut = `<path d="M-62 -204 Q-38 -236 -14 -204 M-60 -208 l-9 -4 M-55 -216 l-8 -7" fill="none" stroke="#4a1f4d" stroke-width="6" stroke-linecap="round"/>`;
+    const eye = s => `<g transform="translate(${s * 42} -202)"><ellipse rx="26" ry="28" fill="#4d2147"/>
+      <ellipse cy="4.48" rx="22.36" ry="22.400000000000002" fill="url(#gIris)"/><ellipse cy="0.56" rx="15.079999999999998" ry="16.24" fill="#4d2147"/>
+      <circle cx="-7.8" cy="-10.08" r="9.36" fill="#fff"/><circle cx="9.36" cy="11.76" r="4.42" fill="#fff" opacity=".95"/><path d="M${s * 24} -14 l${s * 8} -6 M${s * 26} -5 l${s * 8} -3" fill="none" stroke="#5a2a4e" stroke-width="3.4" stroke-linecap="round"/></g>`;
+    const eyeShut = `<path d="M-62 -196 Q-42 -222 -22 -196" fill="none" stroke="#5a2a4e" stroke-width="5.5" stroke-linecap="round"/>`;
     const skirt = `M-19 -138 C-46 -124 -88 -92 -98 -54 Q-84 -38 -66 -51 Q-50 -34 -33 -48 Q-17 -31 0 -47 Q17 -31 33 -48 Q50 -34 66 -51 Q84 -38 98 -54 C88 -92 46 -124 19 -138Z`;
     const tier = (k, c, w = k) => `<path d="${skirt}" class="${c}" transform="translate(0 ${-138 * (1 - k)}) scale(${w} ${k})"/>`;
     const lace = (k, w = k) => `<path d="M-90 -62 Q-78 -48 -64 -61 Q-49 -45 -32 -59 Q-16 -42 0 -58 Q16 -42 32 -59 Q49 -45 64 -61 Q78 -48 90 -62" transform="translate(0 ${-138 * (1 - k)}) scale(${w} ${k})" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray=".5 7.5" stroke-linecap="round"/>`;
@@ -47,21 +45,21 @@ const Art = (() => {
         ${gleam(-52, -84, 7)}${gleam(48, -88, 6)}${gleam(-20, -78, 5)}${gleam(24, -74, 6)}${gleam(-78, -64, 5)}${gleam(78, -66, 5)}</g>
       <g class="ov wet" fill="#5cc8ea"><path d="M-28 -34 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M26 -38 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M-60 -66 q-7 10 0 13 q7 -3 0 -13Z"/><path d="M56 -70 q-7 10 0 13 q7 -3 0 -13Z"/></g>
       <g class="head" transform="translate(0 -44.5) scale(.96)">
-        <path d="M-83 -232 C-88 -312 88 -312 83 -232 C84 -190 48 -160 0 -158 C-48 -160 -84 -190 -83 -232Z" fill="#ffece2"/>
-        ${mirror('<ellipse cx="-60" cy="-174" rx="13" ry="7" fill="#ff8fb3" opacity=".55"/><path d="M-64 -172 l3 -5 M-57 -172 l3 -5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9"/>')}
+        <path d="M-82 -236 C-88 -312 88 -312 82 -236 C90 -186 52 -157 0 -157 C-52 -157 -90 -186 -82 -236Z" fill="#ffece2"/>
+        ${mirror('<ellipse cx="-58" cy="-178" rx="14" ry="8.5" fill="#ff8fb3" opacity=".55"/>')}
         <g class="eye e-open">${eye(-1)}${eye(1)}</g><g class="e-shut">${mirror(eyeShut)}</g>
-        <g class="brow-ok">${mirror('<path d="M-52 -254 Q-41 -260 -29 -256" stroke="#c98090" stroke-width="3.2" fill="none" stroke-linecap="round"/>')}</g>
-        <g class="brow-worry">${mirror('<path d="M-56 -252 Q-42 -254 -28 -262" stroke="#b06a7c" stroke-width="3.8" fill="none" stroke-linecap="round"/>')}</g>
-        <path d="M-1.5 -187 q1.5 1.8 3 0" stroke="#e59a90" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-        <g class="m-happy"><g transform="translate(0 40) scale(1.2)"><path d="M-11 -187 Q0 -183 11 -187 Q8 -173 0 -173 Q-8 -173 -11 -187Z" fill="#cc3f74"/><ellipse cx="0" cy="-177" rx="5" ry="3" fill="#ff9fb6"/><path d="M-13 -188 q2 -1 3 1 M13 -188 q-2 -1 -3 1" stroke="#cc3f74" stroke-width="2.2" fill="none" stroke-linecap="round"/></g></g>
+        <g class="brow-ok">${mirror('<path d="M-51 -238 Q-42 -243 -33 -240" stroke="#c98090" stroke-width="3.2" fill="none" stroke-linecap="round"/>')}</g>
+        <g class="brow-worry">${mirror('<path d="M-53 -236 Q-42 -239 -31 -245" stroke="#b06a7c" stroke-width="3.8" fill="none" stroke-linecap="round"/>')}</g>
+        <path d="M-1.5 -186 q1.5 1.8 3 0" stroke="#e59a90" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g class="m-happy"><path d="M-9 -186 Q0 -184 9 -186 Q9 -172 0 -172 Q-9 -172 -9 -186Z" fill="#d9507f" stroke="#d9507f" stroke-width="2.5" stroke-linejoin="round"/><ellipse cy="-176" rx="5" ry="3" fill="#ffb0c4"/></g>
         <g class="m-wow"><g transform="translate(0 6) scale(1)"><ellipse cx="0" cy="-180" rx="6.5" ry="8.5" fill="#cc3f74"/><ellipse cx="0" cy="-176" rx="4" ry="3.4" fill="#ff9fb6"/></g></g>
         <g class="m-worry"><g transform="translate(0 6) scale(1)"><path d="M-9 -179 Q-4.5 -185 0 -180 Q4.5 -175 9 -181" stroke="#b03d68" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>
         <g class="ov paint"><circle cx="-62" cy="-177" r="7" fill="#5cc8ea"/><circle cx="60" cy="-179" r="5.5" fill="#ffcf4d"/></g>
         <g class="ov mud"><circle cx="58" cy="-178" r="7" fill="#8a5a44"/><circle cx="68" cy="-186" r="3.5" fill="#8a5a44"/></g>
         <g transform="translate(0 -2) scale(1.17 1.02)">${mirror('<path d="M-64 -264 C-88 -236 -80 -204 -92 -170 C-94 -160 -91 -152 -83 -148 C-75 -160 -72 -188 -73 -214 C-74 -236 -66 -252 -56 -264Z" fill="url(#gHair)"/><path d="M-78 -236 C-83 -212 -76 -196 -83 -168" fill="none" stroke="#ffe0dc" stroke-width="3" stroke-linecap="round" opacity=".7"/>')}
-        <path d="M-75 -222 C-92 -336 92 -336 75 -222 C73 -244 64 -260 48 -272 C42 -260 30 -251 16 -248 C20 -257 20 -266 17 -275 C6 -256 -18 -245 -46 -246 C-39 -252 -36 -259 -36 -266 C-54 -258 -69 -244 -75 -222Z" fill="url(#gHair)"/>
+        <path d="M-75 -222 C-92 -336 92 -336 75 -222 C73 -238 66 -250 54 -260 C50 -246 38 -238 22 -237 C27 -246 28 -256 26 -266 C16 -244 -8 -233 -34 -235 C-27 -242 -24 -251 -24 -260 C-38 -240 -58 -236 -66 -240 C-71 -234 -74 -228 -75 -222Z" fill="url(#gHair)"/>
         <path d="M-52 -284 Q-30 -302 2 -303 M20 -300 Q36 -296 48 -286" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".55"/>
-        <path d="M17 -275 C16 -286 12 -296 6 -304 M-36 -266 C-34 -280 -26 -292 -16 -300" fill="none" stroke="#a65f7b" stroke-width="2.4" stroke-linecap="round" opacity=".35"/></g>
+        <path d="M26 -266 C24 -280 16 -294 6 -304 M-24 -260 C-24 -276 -20 -290 -12 -300" fill="none" stroke="#a65f7b" stroke-width="2.4" stroke-linecap="round" opacity=".35"/></g>
         <g transform="translate(0 -4)">${mirror(`<g transform="translate(-11 0)">${bow}</g>`)}</g>
         <path d="M-37 -296 L-44 -320 L-27 -312 L-18 -334 L-6 -316 L0 -346 L6 -316 L18 -334 L27 -312 L44 -320 L37 -296 Q0 -309 -37 -296Z" fill="#ffd96a" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><path d="M-33 -300 Q0 -312 33 -300" fill="none" stroke="#f5b23e" stroke-width="3"/>
         ${heart(0, -345, 1.45, '#fff')}${heart(0, -345, 1.1, '#ff5f9b')}
