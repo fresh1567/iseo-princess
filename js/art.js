@@ -20,10 +20,10 @@ const Art = (() => {
       <path d="M-15 -30 V-14" stroke="#fff" stroke-width="14.5" stroke-linecap="round"/><path d="M-24 -33 q4.5 5 9 0 q4.5 5 9 0" fill="none" stroke="#ffb3d1" stroke-width="3.4" stroke-linecap="round"/>
       <path d="M-33 -3 C-34 -17 -24 -17 -19 -14 C-12 -19 -4 -14 -4 -3 Q-18 1 -33 -3Z" fill="#ff7fb0"/>${heart(-19, -11, .55, '#fff')}`;
     /* 눈: 빛이 두 눈 모두 같은 쪽에서 들어오게 */
-    const eye = s => `<g transform="translate(${s * 42} -202)"><ellipse rx="26" ry="28" fill="#4d2147"/>
-      <ellipse cy="4.48" rx="22.36" ry="22.400000000000002" fill="url(#gIris)"/><ellipse cy="0.56" rx="15.079999999999998" ry="16.24" fill="#4d2147"/>
-      <circle cx="-7.8" cy="-10.08" r="9.36" fill="#fff"/><circle cx="9.36" cy="11.76" r="4.42" fill="#fff" opacity=".95"/><path d="M${s * 24} -14 l${s * 8} -6 M${s * 26} -5 l${s * 8} -3" fill="none" stroke="#5a2a4e" stroke-width="3.4" stroke-linecap="round"/></g>`;
-    const eyeShut = `<path d="M-62 -196 Q-42 -222 -22 -196" fill="none" stroke="#5a2a4e" stroke-width="5.5" stroke-linecap="round"/>`;
+    const eye = s => `<g transform="translate(${s * 39} -200)"><ellipse rx="21" ry="25" fill="#4d2147"/>
+      <ellipse cy="4" rx="18.06" ry="20" fill="url(#gIris)"/><ellipse cy="0.5" rx="11.55" ry="13.750000000000002" fill="#4d2147"/>
+      <circle cx="-6.3" cy="-9" r="7.56" fill="#fff"/><circle cx="7.56" cy="10.5" r="3.5700000000000003" fill="#fff" opacity=".95"/><path d="M${s * 19} -12 l${s * 8} -6 M${s * 21} -4 l${s * 8} -3" fill="none" stroke="#5a2a4e" stroke-width="3.4" stroke-linecap="round"/></g>`;
+    const eyeShut = `<path d="M-59 -194 Q-39 -220 -19 -194" fill="none" stroke="#5a2a4e" stroke-width="5.5" stroke-linecap="round"/>`;
     const skirt = `M-19 -138 C-46 -124 -88 -92 -98 -54 Q-84 -38 -66 -51 Q-50 -34 -33 -48 Q-17 -31 0 -47 Q17 -31 33 -48 Q50 -34 66 -51 Q84 -38 98 -54 C88 -92 46 -124 19 -138Z`;
     const tier = (k, c, w = k) => `<path d="${skirt}" class="${c}" transform="translate(0 ${-138 * (1 - k)}) scale(${w} ${k})"/>`;
     const lace = (k, w = k) => `<path d="M-90 -62 Q-78 -48 -64 -61 Q-49 -45 -32 -59 Q-16 -42 0 -58 Q16 -42 32 -59 Q49 -45 64 -61 Q78 -48 90 -62" transform="translate(0 ${-138 * (1 - k)}) scale(${w} ${k})" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray=".5 7.5" stroke-linecap="round"/>`;
@@ -48,9 +48,9 @@ const Art = (() => {
         <path d="M-82 -236 C-88 -312 88 -312 82 -236 C90 -186 52 -157 0 -157 C-52 -157 -90 -186 -82 -236Z" fill="#ffece2"/>
         ${mirror('<ellipse cx="-58" cy="-178" rx="14" ry="8.5" fill="#ff8fb3" opacity=".55"/>')}
         <g class="eye e-open">${eye(-1)}${eye(1)}</g><g class="e-shut">${mirror(eyeShut)}</g>
-        <g class="brow-ok">${mirror('<path d="M-51 -238 Q-42 -243 -33 -240" stroke="#c98090" stroke-width="3.2" fill="none" stroke-linecap="round"/>')}</g>
-        <g class="brow-worry">${mirror('<path d="M-53 -236 Q-42 -239 -31 -245" stroke="#b06a7c" stroke-width="3.8" fill="none" stroke-linecap="round"/>')}</g>
-        <path d="M-1.5 -186 q1.5 1.8 3 0" stroke="#e59a90" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <g class="brow-ok">${mirror('<path d="M-48 -233 Q-39 -238 -30 -235" stroke="#c98090" stroke-width="3.2" fill="none" stroke-linecap="round"/>')}</g>
+        <g class="brow-worry">${mirror('<path d="M-50 -231 Q-39 -234 -28 -240" stroke="#b06a7c" stroke-width="3.8" fill="none" stroke-linecap="round"/>')}</g>
+        <path d="M-1.5 -184 q1.5 1.8 3 0" stroke="#e59a90" stroke-width="2.6" fill="none" stroke-linecap="round"/>
         <g class="m-happy"><path d="M-9 -186 Q0 -184 9 -186 Q9 -172 0 -172 Q-9 -172 -9 -186Z" fill="#d9507f" stroke="#d9507f" stroke-width="2.5" stroke-linejoin="round"/><ellipse cy="-176" rx="5" ry="3" fill="#ffb0c4"/></g>
         <g class="m-wow"><g transform="translate(0 6) scale(1)"><ellipse cx="0" cy="-180" rx="6.5" ry="8.5" fill="#cc3f74"/><ellipse cx="0" cy="-176" rx="4" ry="3.4" fill="#ff9fb6"/></g></g>
         <g class="m-worry"><g transform="translate(0 6) scale(1)"><path d="M-9 -179 Q-4.5 -185 0 -180 Q4.5 -175 9 -181" stroke="#b03d68" stroke-width="4" fill="none" stroke-linecap="round"/></g></g>
